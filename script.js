@@ -1,218 +1,275 @@
 
-// =========================================
-// 1. DESTINATION SLIDESHOW
-// =========================================
+/* =========================================
+   WANDERLY — HOMEPAGE JAVASCRIPT
+   1. Hero slideshow
+   2. Mobile navigation
+   3. Destination photo carousel
+========================================= */
 
-// Get all destination slides
-const slides = document.querySelectorAll(".hero-slide");
-
-// Store the current slide number
-let currentSlide = 0;
-
-// Time between slides (milliseconds)
-// =========================================
-// 1. DESTINATION SLIDESHOW
-// =========================================
-
-const slides = document.querySelectorAll(".hero-slide");
-
-let currentSlide = 0;
-
-const slideInterval = 6000;
+document.addEventListener("DOMContentLoaded", function () {
 
 
-// Change the active destination
-function changeSlide() {
+    /* =====================================
+       1. AUTOMATIC HERO SLIDESHOW
+    ===================================== */
 
-    let oldSlide = slides[currentSlide];
+    const slides = Array.from(
+        document.querySelectorAll(".hero-slide")
+    );
 
-    oldSlide.classList.remove("active");
-    oldSlide.classList.add("previous");
-
-
-    // Move to the next slide
-    currentSlide++;
-
-    // Restart after the last destination
-    if (currentSlide >= slides.length) {
-        currentSlide = 0;
-    }
-
-
-    let newSlide = slides[currentSlide];
-
-    newSlide.classList.remove("previous");
-    newSlide.classList.add("active");
-
-
-    // Remove the previous class after the transition
-    setTimeout(function () {
-
-        oldSlide.classList.remove("previous");
-
-    }, 1900);
-
-}
-
-
-// Automatically change the slide every 6 seconds
-if (slides.length > 1) {
-    setInterval(changeSlide, slideInterval);
-}
-
-
-// =========================================
-// 2. MOBILE HAMBURGER MENU
-// =========================================
-
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
-
-
-// Open and close the menu
-menuToggle.addEventListener("click", function () {
-
-    menuToggle.classList.toggle("open");
-    navLinks.classList.toggle("open");
-
-    let isOpen = menuToggle.classList.contains("open");
-
-    menuToggle.setAttribute("aria-expanded", isOpen);
-
-});
-
-
-// Close the menu after choosing a page
-const navigationItems = document.querySelectorAll(".nav-links a");
-
-navigationItems.forEach(function (link) {
-
-    link.addEventListener("click", function () {
-
-        menuToggle.classList.remove("open");
-        navLinks.classList.remove("open");
-
-        menuToggle.setAttribute("aria-expanded", "false");
-
+    let currentSlide = slides.findIndex(function (slide) {
+        return slide.classList.contains("active");
     });
 
-});
-
-
-// Close the menu when returning to desktop size
-window.addEventListener("resize", function () {
-
-    if (window.innerWidth > 650) {
-
-        menuToggle.classList.remove("open");
-        navLinks.classList.remove("open");
-
-        menuToggle.setAttribute("aria-expanded", "false");
-
-    }
-
-});
-
-const slideInterval = 6000;
-
-
-// Function to change the destination
-function changeSlide() {
-
-    // Get the current slide
-    let oldSlide = slides[currentSlide];
-
-    // Remove the active class
-    oldSlide.classList.remove("active");
-
-    // Add the previous class for the fading animation
-    oldSlide.classList.add("previous");
-
-
-    // Move to the next slide
-    currentSlide++;
-
-    // Return to the first slide after the last one
-    if (currentSlide >= slides.length) {
+    if (currentSlide < 0) {
         currentSlide = 0;
+
+        if (slides.length > 0) {
+            slides[0].classList.add("active");
+        }
+    }
+
+    const slideInterval = 6000;
+    let slideTimer = null;
+
+    function changeSlide() {
+
+        if (slides.length < 2) return;
+
+        const oldSlide = slides[currentSlide];
+        const nextIndex = (currentSlide + 1) % slides.length;
+        const newSlide = slides[nextIndex];
+
+        oldSlide.classList.remove("active");
+        oldSlide.classList.add("exit-left");
+
+        newSlide.classList.remove("exit-left");
+        newSlide.classList.add("active");
+
+        currentSlide = nextIndex;
+
+        window.setTimeout(function () {
+            oldSlide.classList.remove("exit-left");
+        }, 1250);
+    }
+
+    function startSlideshow() {
+
+        if (slides.length > 1 && !slideTimer) {
+            slideTimer = window.setInterval(
+                changeSlide,
+                slideInterval
+            );
+        }
+    }
+
+    const reduceMotion = window.matchMedia &&
+        window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    if (!reduceMotion) {
+        startSlideshow();
     }
 
 
-    // Get the next slide
-    let newSlide = slides[currentSlide];
+    /* =====================================
+       2. MOBILE HAMBURGER NAVIGATION
+    ===================================== */
 
-    // Remove old animation class
-    newSlide.classList.remove("previous");
+    const menuToggle = document.getElementById("menuToggle");
+    const navLinks = document.getElementById("navLinks");
 
-    // Activate the new slide
-    newSlide.classList.add("active");
+    if (menuToggle && navLinks) {
+
+        function closeMenu() {
+
+            menuToggle.classList.remove("open");
+            navLinks.classList.remove("open");
+
+            menuToggle.setAttribute(
+                "aria-expanded",
+                "false"
+            );
+
+            menuToggle.setAttribute(
+                "aria-label",
+                "Open navigation menu"
+            );
+        }
+
+        menuToggle.addEventListener("click", function () {
+
+            const isOpen = menuToggle.classList.toggle("open");
+
+            navLinks.classList.toggle("open", isOpen);
+
+            menuToggle.setAttribute(
+                "aria-expanded",
+                String(isOpen)
+            );
+
+            menuToggle.setAttribute(
+                "aria-label",
+                isOpen
+                    ? "Close navigation menu"
+                    : "Open navigation menu"
+            );
+        });
+
+        navLinks.querySelectorAll("a").forEach(function (link) {
+
+            link.addEventListener("click", closeMenu);
+
+        });
+
+        document.addEventListener("keydown", function (event) {
+
+            if (event.key === "Escape") {
+                closeMenu();
+            }
+
+        });
+
+        window.addEventListener("resize", function () {
+
+            if (window.innerWidth > 650) {
+                closeMenu();
+            }
+
+        });
+    }
 
 
-    // Clean up the old slide after the animation
-    setTimeout(function () {
+    /* =====================================
+       3. DESTINATION PHOTO CAROUSEL
+    ===================================== */
 
-        oldSlide.classList.remove("previous");
+    const galleryTrack = document.getElementById("galleryTrack");
+    const galleryViewport = document.querySelector(".gallery-viewport");
+    const galleryNext = document.getElementById("galleryNext");
+    const galleryPrev = document.getElementById("galleryPrev");
 
-    }, 1900);
+    if (
+        galleryTrack &&
+        galleryViewport &&
+        galleryNext &&
+        galleryPrev
+    ) {
 
-}
+        const cards = Array.from(
+            galleryTrack.querySelectorAll(".gallery-card")
+        );
 
+        let galleryIndex = 0;
+        let resizeTimer = null;
 
-// Automatically change slides every 6 seconds
-setInterval(changeSlide, slideInterval);
+        function getVisibleCards() {
 
+            if (window.innerWidth <= 650) {
+                return 1;
+            }
 
-// =========================================
-// 2. MOBILE HAMBURGER MENU
-// =========================================
+            if (window.innerWidth <= 900) {
+                return 2;
+            }
 
-// Get the menu elements
-const menuToggle = document.getElementById("menuToggle");
-const navLinks = document.getElementById("navLinks");
+            return 3;
+        }
 
+        function getMaxIndex() {
 
-// Open and close the menu when clicked
-menuToggle.addEventListener("click", function () {
+            return Math.max(
+                0,
+                cards.length - getVisibleCards()
+            );
+        }
 
-    // Toggle the open class
-    menuToggle.classList.toggle("open");
-    navLinks.classList.toggle("open");
+        function updateGallery() {
 
-    // Check whether the menu is open
-    let isOpen = menuToggle.classList.contains("open");
+            if (cards.length === 0) return;
 
-    // Update accessibility information
-    menuToggle.setAttribute("aria-expanded", isOpen);
+            const maxIndex = getMaxIndex();
 
-});
+            galleryIndex = Math.max(
+                0,
+                Math.min(galleryIndex, maxIndex)
+            );
 
+            const firstCard = cards[0];
+            const selectedCard = cards[galleryIndex];
 
-// Close the menu after clicking a navigation link
-const navigationItems = document.querySelectorAll(".nav-links a");
+            /*
+             * Measure the real distance between the first
+             * card and the selected card. This includes the
+             * actual card width and the CSS gap.
+             */
 
-navigationItems.forEach(function (link) {
+            const distance =
+                selectedCard.offsetLeft - firstCard.offsetLeft;
 
-    link.addEventListener("click", function () {
+            galleryTrack.style.transform =
+                `translate3d(-${distance}px, 0, 0)`;
 
-        menuToggle.classList.remove("open");
-        navLinks.classList.remove("open");
+            galleryPrev.disabled = galleryIndex === 0;
 
-        menuToggle.setAttribute("aria-expanded", "false");
+            galleryNext.disabled =
+                galleryIndex === maxIndex;
+        }
 
-    });
+        galleryNext.addEventListener("click", function () {
 
-});
+            if (galleryIndex < getMaxIndex()) {
+                galleryIndex++;
+                updateGallery();
+            }
 
+        });
 
-// Close the menu if the screen becomes larger
-window.addEventListener("resize", function () {
+        galleryPrev.addEventListener("click", function () {
 
-    if (window.innerWidth > 650) {
+            if (galleryIndex > 0) {
+                galleryIndex--;
+                updateGallery();
+            }
 
-        menuToggle.classList.remove("open");
-        navLinks.classList.remove("open");
+        });
 
-        menuToggle.setAttribute("aria-expanded", "false");
+        window.addEventListener("resize", function () {
+
+            window.clearTimeout(resizeTimer);
+
+            resizeTimer = window.setTimeout(function () {
+                updateGallery();
+            }, 150);
+
+        });
+
+        /*
+         * Update after images finish loading, too.
+         */
+
+        cards.forEach(function (card) {
+
+            const image = card.querySelector("img");
+
+            if (image && !image.complete) {
+
+                image.addEventListener(
+                    "load",
+                    updateGallery,
+                    { once: true }
+                );
+
+            }
+
+        });
+
+        updateGallery();
+
+    } else {
+
+        console.warn(
+            "Wanderly carousel: one or more gallery elements are missing."
+        );
 
     }
 
