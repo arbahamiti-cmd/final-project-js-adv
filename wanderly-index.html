@@ -1,0 +1,425 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanderly | Discover the World</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link
+    rel="stylesheet"
+    href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+
+    <link rel="stylesheet" href="style-arba.css">
+</head>
+
+<body>
+
+<header class="site-header">
+    <nav class="navbar">
+        <a href="index.html" class="logo">wander<span>ly.</span></a>
+
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="tickets.html">Tickets</a></li>
+            <li><a href="places.html">Places</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+
+    <!-- HERO SLIDESHOW -->
+    <section class="hero" id="home">
+
+        <div class="hero-slides">
+
+            <article class="hero-slide active">
+                <img src="https://images.unsplash.com/photo-1516550893923-42d28e5677af?auto=format&fit=crop&w=2000&q=85" alt="Austrian mountain scenery">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <span class="hero-eyebrow">YOUR JOURNEY BEGINS HERE</span>
+                    <h1>Discover the magic of <em>Austria.</em></h1>
+                    <p>From alpine villages to breathtaking mountain views, find the beauty hidden in every corner.</p>
+                    <a href="places.html#austria" class="hero-button">Explore destination <span>↗</span></a>
+                </div>
+                <div class="slide-number">01 <span>/ 06</span></div>
+            </article>
+
+            <article class="hero-slide">
+                <img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=2000&q=85" alt="Swiss mountains">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <span class="hero-eyebrow">A WORLD ABOVE THE ORDINARY</span>
+                    <h1>Find your peace in <em>Switzerland.</em></h1>
+                    <p>Explore peaceful lakes, charming villages, and unforgettable alpine landscapes.</p>
+                    <a href="places.html#switzerland" class="hero-button">Explore destination <span>↗</span></a>
+                </div>
+                <div class="slide-number">02 <span>/ 06</span></div>
+            </article>
+
+            <article class="hero-slide">
+                <img src="https://images.unsplash.com/photo-1491557345352-5929e343eb89?auto=format&fit=crop&w=2000&q=85" alt="European city architecture">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <span class="hero-eyebrow">CHARM IN EVERY STREET</span>
+                    <h1>Experience the charm of <em>Belgium.</em></h1>
+                    <p>Wander through historic streets, discover beautiful architecture, and enjoy the little things.</p>
+                    <a href="places.html#belgium" class="hero-button">Explore destination <span>↗</span></a>
+                </div>
+                <div class="slide-number">03 <span>/ 06</span></div>
+            </article>
+
+            <article class="hero-slide">
+                <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=2000&q=85" alt="Historic German city">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <span class="hero-eyebrow">WHERE HISTORY MEETS TODAY</span>
+                    <h1>Make memories in <em>Germany.</em></h1>
+                    <p>Discover historic towns, lively cities, and landscapes that tell a thousand stories.</p>
+                    <a href="places.html#germany" class="hero-button">Explore destination <span>↗</span></a>
+                </div>
+                <div class="slide-number">04 <span>/ 06</span></div>
+            </article>
+
+            <article class="hero-slide">
+                <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=2000&q=85" alt="Paris skyline">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <span class="hero-eyebrow">THE ART OF EXPLORING</span>
+                    <h1>Fall in love with <em>France.</em></h1>
+                    <p>Discover timeless streets, artistic cities, and the unforgettable atmosphere of France.</p>
+                    <a href="places.html#france" class="hero-button">Explore destination <span>↗</span></a>
+                </div>
+                <div class="slide-number">05 <span>/ 06</span></div>
+            </article>
+
+            <article class="hero-slide">
+                <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=2000&q=85" alt="Colourful Italian coastal village">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <span class="hero-eyebrow">LET YOURSELF WANDER</span>
+                    <h1>Discover the beauty of <em>Italy.</em></h1>
+                    <p>Explore colourful coastlines, historic streets, and places full of character.</p>
+                    <a href="places.html#italy" class="hero-button">Explore destination <span>↗</span></a>
+                </div>
+                <div class="slide-number">06 <span>/ 06</span></div>
+            </article>
+
+        </div>
+
+        <!-- DOTTED FLIGHT PATH AND PLANE -->
+        <svg class="flight-path" viewBox="0 0 1440 1050"
+             preserveAspectRatio="none" aria-hidden="true">
+            <path id="planeRoute"
+                d="M -50,790 C 40,750 90,750 145,790
+                C 205,840 190,925 125,925
+                C 60,925 45,845 110,825
+                C 180,800 235,900 300,855
+                C 370,805 390,735 455,765
+                C 510,790 500,900 565,900
+                C 625,900 635,810 575,790
+                C 525,770 480,830 525,870
+                C 575,915 655,875 700,830
+                C 760,770 790,770 850,810
+                C 920,855 905,945 840,945
+                C 775,945 760,865 825,840
+                C 895,815 945,915 1010,865
+                C 1080,820 1105,745 1170,780
+                C 1235,815 1220,925 1285,925
+                C 1350,925 1365,830 1305,810
+                C 1260,795 1235,850 1280,885
+                C 1340,930 1410,850 1490,790"
+                fill="none" stroke="#f4ead5" stroke-width="3"
+                stroke-dasharray="6 11" stroke-linecap="round"/>
+
+            <g class="animated-plane">
+                <path d="M -49,-4 C -37,-7 -15,-7 12,-6 L 39,-4
+                    Q 49,-2 56,0 Q 49,2 39,4 L 12,6
+                    C -15,7 -37,7 -49,4 L -57,12
+                    Q -60,13 -59,9 L -53,0 L -59,-9
+                    Q -60,-13 -57,-12 Z" fill="#fffdf7"/>
+                <path d="M -12,-5 L 2,-31 Q 5,-35 9,-32
+                    L 24,-5 L 24,5 L 9,32 Q 5,35 2,31 L -12,5 Z"
+                    fill="#f4ead5"/>
+                <path d="M -39,-4 L -49,-17 Q -51,-20 -47,-20
+                    L -29,-5 L -29,5 L -47,20
+                    Q -51,20 -49,17 L -39,4 Z" fill="#f4ead5"/>
+                <animateMotion dur="32s" repeatCount="indefinite" rotate="auto">
+                    <mpath href="#planeRoute"/>
+                </animateMotion>
+            </g>
+        </svg>
+
+        <div class="hero-bottom">
+            <div class="hero-bottom-left">
+                <span class="small-line"></span>
+                <span>EXPLORE. DREAM. DISCOVER.</span>
+            </div>
+            <div class="hero-bottom-right">
+                <span>EUROPE COLLECTION</span>
+                <span class="bottom-dot"></span>
+                <span>2026 — 2027</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTRODUCTION -->
+    <section class="intro-section">
+        <div class="intro-label">
+            <span class="intro-line"></span>
+            A LITTLE MORE THAN A TRIP
+        </div>
+
+        <div class="intro-content">
+            <h2>The world is full of places <em>waiting for you.</em></h2>
+            <div class="intro-description">
+                <p>Every journey begins with a little curiosity. Discover remarkable destinations, find inspiration, and start planning memories that will stay with you.</p>
+                <a href="places.html" class="text-link">Discover destinations <span>↗</span></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- DESTINATION PHOTO CAROUSEL -->
+    <section class="gallery-section" id="destinations" aria-labelledby="galleryTitle">
+        <div class="gallery-heading">
+            <div>
+                <span class="gallery-label">A WORLD TO EXPLORE</span>
+                <h2 id="galleryTitle">Find your next <em>escape.</em></h2>
+                <p class="gallery-intro">A little inspiration for wherever the road takes you.</p>
+            </div>
+            <a href="places.html" class="text-link gallery-view-all">View all destinations <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <div class="gallery-viewport">
+            
+            <div class="gallery-track" id="galleryTrack">
+                <article class="gallery-card">
+                    <a href="places.html#italy" class="gallery-card-link" aria-label="Explore Italy">
+                        <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1000&q=85" alt="Colourful coastal village along the Italian Riviera" loading="lazy">
+                        <div class="gallery-card-content">
+                            <span>01 / ITALY</span>
+                            <h3>Somewhere in Italy</h3>
+                            <p>Coastal days and slow afternoons</p>
+                        </div>
+                    </a>
+                </article>
+
+                <article class="gallery-card">
+                    <a href="places.html#switzerland" class="gallery-card-link" aria-label="Explore Switzerland">
+                        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=85" alt="Wide mountain landscape in the Swiss Alps" loading="lazy">
+                        <div class="gallery-card-content">
+                            <span>02 / SWITZERLAND</span>
+                            <h3>Into the mountains</h3>
+                            <p>Fresh air and alpine horizons</p>
+                        </div>
+                    </a>
+                </article>
+
+                <article class="gallery-card">
+                    <a href="places.html#france" class="gallery-card-link" aria-label="Explore France">
+                        <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=1000&q=85" alt="Parisian street with classic French architecture" loading="lazy">
+                        <div class="gallery-card-content">
+                            <span>03 / FRANCE</span>
+                            <h3>Paris, mon amour</h3>
+                            <p>Art, cafés and timeless streets</p>
+                        </div>
+                    </a>
+                </article>
+
+                <article class="gallery-card">
+                    <a href="places.html#austria" class="gallery-card-link" aria-label="Explore Austria">
+                        <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1000&q=85" alt="Snow-covered mountain peaks beneath a starry sky" loading="lazy">
+                        <div class="gallery-card-content">
+                            <span>04 / AUSTRIA</span>
+                            <h3>Chasing the snow</h3>
+                            <p>Mountain villages and winter magic</p>
+                        </div>
+                    </a>
+                </article>
+
+                <article class="gallery-card">
+                    <a href="places.html#belgium" class="gallery-card-link" aria-label="Explore Belgium">
+                        <img src="https://images.unsplash.com/photo-1499346030926-9a72daac6c63?auto=format&fit=crop&w=1000&q=85" alt="Historic European town square and architecture" loading="lazy">
+                        <div class="gallery-card-content">
+                            <span>05 / BELGIUM</span>
+                            <h3>Little city wonders</h3>
+                            <p>Canals, cobblestones and charm</p>
+                        </div>
+                    </a>
+                </article>
+
+                <article class="gallery-card">
+                    <a href="places.html#germany" class="gallery-card-link" aria-label="Explore Germany">
+                        <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=1000&q=85" alt="Historic German buildings beside a river" loading="lazy">
+                        <div class="gallery-card-content">
+                            <span>06 / GERMANY</span>
+                            <h3>Stories around every corner</h3>
+                            <p>Old towns and new discoveries</p>
+                        </div>
+                    </a>
+                </article>
+            </div>
+
+            <div class="gallery-controls" aria-label="Destination carousel controls">
+                <span class="gallery-counter" id="galleryCounter" aria-live="polite">01 <span>/ 06</span></span>
+                <div class="gallery-arrows">
+                    <button class="gallery-arrow" id="galleryPrev" type="button" aria-label="Previous destinations">&#8592;</button>
+                    <button class="gallery-arrow" id="galleryNext" type="button" aria-label="Next destinations">&#8594;</button>
+                </div>
+            </div>
+        </div>
+        <p class="gallery-caption">SIX PLACES. ENDLESS POSSIBILITIES.</p>
+    </section>
+
+    <!-- EDITORIAL FEATURE -->
+    <section class="story-section" aria-labelledby="storyTitle">
+        <div class="story-image-wrap">
+            <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1400&q=85" alt="Peaceful mountain lake surrounded by green alpine scenery" loading="lazy">
+            <span class="story-image-note">TAKE THE SCENIC ROUTE</span>
+        </div>
+        <div class="story-content">
+            <span class="section-kicker">THE BEAUTY IS IN THE JOURNEY</span>
+            <h2 id="storyTitle">Not just places. <em>Feelings.</em></h2>
+            <p>It's the quiet morning in a new city, the view you didn't expect, and the little café you wish you could keep a secret. Wanderly is here to help you find the places that become part of your story.</p>
+            <a href="places.html" class="text-link">Find your somewhere <span aria-hidden="true">↗</span></a>
+        </div>
+    </section>
+
+    <!-- DESTINATION HIGHLIGHTS -->
+    <section class="highlights-section" aria-labelledby="highlightsTitle">
+        <div class="highlights-heading">
+            <span class="section-kicker">A FEW GOOD REASONS TO GO</span>
+            <h2 id="highlightsTitle">Make room for <em>discovery.</em></h2>
+            <p>Every destination has its own rhythm. Find the kind of escape that feels like yours.</p>
+        </div>
+
+        <div class="highlight-grid">
+            <article class="highlight-card">
+                <span class="highlight-number">01</span>
+                <div class="highlight-icon" aria-hidden="true">✳</div>
+                <h3>For the curious</h3>
+                <p>Follow winding streets, uncover local stories and see familiar places from a different perspective.</p>
+                <a href="places.html" class="text-link">Explore places <span aria-hidden="true">↗</span></a>
+            </article>
+
+            <article class="highlight-card">
+                <span class="highlight-number">02</span>
+                <div class="highlight-icon" aria-hidden="true">⌁</div>
+                <h3>For the free spirits</h3>
+                <p>Trade the usual routine for mountain air, open landscapes and a little more room to wander.</p>
+                <a href="places.html" class="text-link">Find inspiration <span aria-hidden="true">↗</span></a>
+            </article>
+
+            <article class="highlight-card">
+                <span class="highlight-number">03</span>
+                <div class="highlight-icon" aria-hidden="true">✧</div>
+                <h3>For the planners</h3>
+                <p>Turn the daydream into a plan with travel options that help you get where you want to go.</p>
+                <a href="tickets.html" class="text-link">Explore tickets <span aria-hidden="true">↗</span></a>
+            </article>
+        </div>
+    </section>
+
+    <!-- TRAVEL QUOTE -->
+    <section class="quote-section" aria-label="Travel inspiration">
+        <span class="quote-mark" aria-hidden="true">“</span>
+        <blockquote>
+            <p>Collect moments, not just destinations.</p>
+        </blockquote>
+        <span class="quote-caption">A LITTLE REMINDER TO KEEP WANDERING</span>
+    </section>
+
+    <!-- PLAN YOUR JOURNEY CTA -->
+    <section class="journey-cta" aria-labelledby="journeyTitle">
+        <div class="journey-cta-content">
+            <span class="section-kicker">YOUR NEXT CHAPTER STARTS SOMEWHERE</span>
+            <h2 id="journeyTitle">The world won't <em>explore itself.</em></h2>
+            <p>Pick a destination, find your way there and make a few memories along the way.</p>
+            <div class="journey-cta-links">
+                <a href="places.html" class="hero-button">Explore destinations <span aria-hidden="true">↗</span></a>
+                <a href="tickets.html" class="text-link">Find travel options <span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+        <div class="journey-cta-image">
+            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=85" alt="Sunlight falling across a dramatic mountain range" loading="lazy">
+        </div>
+    </section>
+
+    <!-- NEWSLETTER SIGN-UP -->
+    <section class="newsletter-section" aria-labelledby="newsletterTitle">
+        <div class="newsletter-copy">
+            <span class="section-kicker">POSTCARDS FROM WANDERLY</span>
+            <h2 id="newsletterTitle">A little inspiration, <em>delivered.</em></h2>
+            <p>Get destination ideas and travel inspiration in your inbox. No noise, just good places to dream about.</p>
+        </div>
+        <form class="newsletter-form" id="newsletterForm" action="#" method="post">
+            <label for="newsletterEmail">Your email address</label>
+            <div class="newsletter-input-wrap">
+                <input type="email" id="newsletterEmail" name="email" placeholder="you@example.com" autocomplete="email" required>
+                <button type="submit" class="newsletter-submit">Sign me up <span aria-hidden="true">↗</span></button>
+            </div>
+            <p class="newsletter-note">By subscribing, you agree to receive occasional updates from Wanderly.</p>
+            <p class="newsletter-feedback" id="newsletterFeedback" aria-live="polite"></p>
+        </form>
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+    <div class="footer-main">
+
+        <div class="footer-brand">
+            <a href="index.html" class="logo footer-logo">wander<span>ly.</span></a>
+            <p>Discover beautiful places. Collect unforgettable memories.</p>
+        </div>
+
+        <div class="footer-column">
+            <h3>Explore</h3>
+            <a href="index.html">Home</a>
+            <a href="places.html">Destinations</a>
+            <a href="tickets.html">Tickets</a>
+        </div>
+
+        <div class="footer-column">
+            <h3>Information</h3>
+            <a href="contact.html">Contact Us</a>
+            <a href="places.html">Travel Guide</a>
+            <a href="tickets.html">Travel Options</a>
+        </div>
+
+        <div class="footer-column">
+            <h3>Get in touch</h3>
+            <p>hello@wanderly.example</p>
+            <p>Ferizaj, Kosovo</p>
+            <div class="social-links">
+                <a href="#" aria-label="Instagram">IG</a>
+                <a href="#" aria-label="Facebook">FB</a>
+                <a href="#" aria-label="Pinterest">P</a>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 Wanderly. All rights reserved.</p>
+        <p>MADE FOR THE LOVE OF TRAVEL</p>
+    </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
