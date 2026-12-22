@@ -1,4 +1,3 @@
-
 /* =========================================
    WANDERLY — HOMEPAGE JAVASCRIPT
    1. Hero slideshow
@@ -7,7 +6,6 @@
 ========================================= */
 
 document.addEventListener("DOMContentLoaded", function () {
-
 
     /* =====================================
        1. AUTOMATIC HERO SLIDESHOW
@@ -21,12 +19,9 @@ document.addEventListener("DOMContentLoaded", function () {
         return slide.classList.contains("active");
     });
 
-    if (currentSlide < 0) {
+    if (currentSlide < 0 && slides.length > 0) {
         currentSlide = 0;
-
-        if (slides.length > 0) {
-            slides[0].classList.add("active");
-        }
+        slides[0].classList.add("active");
     }
 
     const slideInterval = 6000;
@@ -85,11 +80,7 @@ document.addEventListener("DOMContentLoaded", function () {
             menuToggle.classList.remove("open");
             navLinks.classList.remove("open");
 
-            menuToggle.setAttribute(
-                "aria-expanded",
-                "false"
-            );
-
+            menuToggle.setAttribute("aria-expanded", "false");
             menuToggle.setAttribute(
                 "aria-label",
                 "Open navigation menu"
@@ -98,8 +89,9 @@ document.addEventListener("DOMContentLoaded", function () {
 
         menuToggle.addEventListener("click", function () {
 
-            const isOpen = menuToggle.classList.toggle("open");
+            const isOpen = !navLinks.classList.contains("open");
 
+            menuToggle.classList.toggle("open", isOpen);
             navLinks.classList.toggle("open", isOpen);
 
             menuToggle.setAttribute(
@@ -198,21 +190,23 @@ document.addEventListener("DOMContentLoaded", function () {
             const selectedCard = cards[galleryIndex];
 
             /*
-             * Measure the real distance between the first
-             * card and the selected card. This includes the
-             * actual card width and the CSS gap.
+             * Measure the actual distance between cards.
+             * This accounts for card width and CSS gaps.
              */
 
-            const distance =
-                selectedCard.offsetLeft - firstCard.offsetLeft;
+            const firstPosition =
+                firstCard.getBoundingClientRect().left;
+
+            const selectedPosition =
+                selectedCard.getBoundingClientRect().left;
+
+            const distance = selectedPosition - firstPosition;
 
             galleryTrack.style.transform =
                 `translate3d(-${distance}px, 0, 0)`;
 
             galleryPrev.disabled = galleryIndex === 0;
-
-            galleryNext.disabled =
-                galleryIndex === maxIndex;
+            galleryNext.disabled = galleryIndex === maxIndex;
         }
 
         galleryNext.addEventListener("click", function () {
@@ -244,7 +238,7 @@ document.addEventListener("DOMContentLoaded", function () {
         });
 
         /*
-         * Update after images finish loading, too.
+         * Recalculate after images load.
          */
 
         cards.forEach(function (card) {
