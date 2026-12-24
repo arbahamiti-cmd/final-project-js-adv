@@ -1,0 +1,541 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Wanderly | Discover the World</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header class="site-header">
+    <nav class="navbar">
+        <a href="index.html" class="logo">wander<span>ly.</span></a>
+
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html" class="active">Home</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="tickets.html">Tickets</a></li>
+            <li><a href="places.html">Places</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+
+    <!-- HERO SLIDESHOW -->
+    <section class="hero" id="home">
+
+        <div class="hero-slides">
+
+            <article class="hero-slide active">
+                <img src="https://images.unsplash.com/photo-1516550893923-42d28e5677af?auto=format&fit=crop&w=2000&q=85" alt="Austrian mountain scenery">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <span class="hero-eyebrow">YOUR JOURNEY BEGINS HERE</span>
+                    <h1>Discover the magic of <em>Austria.</em></h1>
+                    <p>From alpine villages to breathtaking mountain views, find the beauty hidden in every corner.</p>
+                    <a href="places.html?destination=austria" class="hero-button">Explore destination <span>↗</span></a>
+                </div>
+                <div class="slide-number">01 <span>/ 06</span></div>
+            </article>
+
+            <article class="hero-slide">
+                <img src="https://images.unsplash.com/photo-1531366936337-7c912a4589a7?auto=format&fit=crop&w=2000&q=85" alt="Swiss mountains">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <span class="hero-eyebrow">A WORLD ABOVE THE ORDINARY</span>
+                    <h1>Find your peace in <em>Switzerland.</em></h1>
+                    <p>Explore peaceful lakes, charming villages, and unforgettable alpine landscapes.</p>
+                    <a href="places.html?destination=switzerland" class="hero-button">Explore destination <span>↗</span></a>
+                </div>
+                <div class="slide-number">02 <span>/ 06</span></div>
+            </article>
+
+            <article class="hero-slide">
+                <img src="https://images.unsplash.com/photo-1491557345352-5929e343eb89?auto=format&fit=crop&w=2000&q=85" alt="European city architecture">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <span class="hero-eyebrow">CHARM IN EVERY STREET</span>
+                    <h1>Experience the charm of <em>Belgium.</em></h1>
+                    <p>Wander through historic streets, discover beautiful architecture, and enjoy the little things.</p>
+                    <a href="places.html?destination=belgium" class="hero-button">Explore destination <span>↗</span></a>
+                </div>
+                <div class="slide-number">03 <span>/ 06</span></div>
+            </article>
+
+            <article class="hero-slide">
+                <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=2000&q=85" alt="Historic German city">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <span class="hero-eyebrow">WHERE HISTORY MEETS TODAY</span>
+                    <h1>Make memories in <em>Germany.</em></h1>
+                    <p>Discover historic towns, lively cities, and landscapes that tell a thousand stories.</p>
+                    <a href="places.html?destination=germany" class="hero-button">Explore destination <span>↗</span></a>
+                </div>
+                <div class="slide-number">04 <span>/ 06</span></div>
+            </article>
+
+            <article class="hero-slide">
+                <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=2000&q=85" alt="Paris skyline">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <span class="hero-eyebrow">THE ART OF EXPLORING</span>
+                    <h1>Fall in love with <em>France.</em></h1>
+                    <p>Discover timeless streets, artistic cities, and the unforgettable atmosphere of France.</p>
+                    <a href="places.html?destination=france" class="hero-button">Explore destination <span>↗</span></a>
+                </div>
+                <div class="slide-number">05 <span>/ 06</span></div>
+            </article>
+
+            <article class="hero-slide">
+                <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=2000&q=85" alt="Colourful Italian coastal village">
+                <div class="hero-overlay"></div>
+                <div class="hero-content">
+                    <span class="hero-eyebrow">LET YOURSELF WANDER</span>
+                    <h1>Discover the beauty of <em>Italy.</em></h1>
+                    <p>Explore colourful coastlines, historic streets, and places full of character.</p>
+                    <a href="places.html?destination=italy" class="hero-button">Explore destination <span>↗</span></a>
+                </div>
+                <div class="slide-number">06 <span>/ 06</span></div>
+            </article>
+
+        </div>
+
+        <!-- Animated airplane: wide and mobile flight paths -->
+        <svg class="flight-path flight-desktop" viewBox="0 0 1440 180"
+             preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <path id="planeRoute-desktop" class="plane-route" d="M -70,100 C 25,73 112,73 204,99 S 350,132 415,91 C 454,68 473,26 427,25 C 383,23 377,74 426,111 C 473,146 546,110 617,87 S 778,65 843,100 C 917,140 971,144 995,108 C 1019,72 981,32 945,45 C 907,59 923,100 963,115 C 1018,139 1093,100 1174,77 S 1365,72 1510,111"/>
+            <g class="animated-plane">
+                <g transform="scale(0.83)">
+                    <!-- Top view of a modern passenger jet. -->
+                    <path class="plane-wing" d="M12 -5 L-21 -37 Q-24 -40 -29 -41 L-35 -42 L-31 -37 L-9 -6 L-21 -5 Z M12 5 L-21 37 Q-24 40 -29 41 L-35 42 L-31 37 L-9 6 L-21 5 Z"/>
+                    <path class="plane-tail" d="M-37 -3 L-50 -16 L-55 -17 L-52 -3 L-58 -1 L-58 1 L-52 3 L-55 17 L-50 16 L-37 3 Z"/>
+                    <path class="plane-nacelle" d="M-2 -15 C1 -15 3 -12 3 -9 L-9 -9 C-12 -9 -12 -15 -9 -15 Z M-2 15 C1 15 3 12 3 9 L-9 9 C-12 9 -12 15 -9 15 Z"/>
+                    <path class="plane-body" d="M55 0 C51 -4 43 -6.2 32 -6.3 L-32 -5.1 C-42 -4.8 -51 -3 -58 -1.3 L-58 1.3 C-51 3 -42 4.8 -32 5.1 L32 6.3 C43 6.2 51 4 55 0 Z"/>
+                    <path class="plane-glass" d="M43 -3.2 Q47 -2 49 0 Q47 2 43 3.2 L41 2.2 L41 -2.2 Z"/>
+                    <path class="plane-detail" d="M-29 -2.8 L30 -3.3 M-29 2.8 L30 3.3 M-43 -1.8 L-54 -0.8 M-43 1.8 L-54 .8"/>
+                </g>
+                <animateMotion dur="29s" repeatCount="indefinite" rotate="auto">
+                    <mpath href="#planeRoute-desktop"/>
+                </animateMotion>
+            </g>
+        </svg>
+
+        <svg class="flight-path flight-mobile" viewBox="0 0 420 140"
+             preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+            <path id="planeRoute-mobile" class="plane-route" d="M -56,92 C 10,68 66,73 113,94 S 194,133 219,94 C 246,53 228,19 195,22 C 165,25 158,59 191,83 C 235,115 285,90 331,64 S 421,79 478,85"/>
+            <g class="animated-plane">
+                <g transform="scale(0.83)">
+                    <!-- Top view of a modern passenger jet. -->
+                    <path class="plane-wing" d="M12 -5 L-21 -37 Q-24 -40 -29 -41 L-35 -42 L-31 -37 L-9 -6 L-21 -5 Z M12 5 L-21 37 Q-24 40 -29 41 L-35 42 L-31 37 L-9 6 L-21 5 Z"/>
+                    <path class="plane-tail" d="M-37 -3 L-50 -16 L-55 -17 L-52 -3 L-58 -1 L-58 1 L-52 3 L-55 17 L-50 16 L-37 3 Z"/>
+                    <path class="plane-nacelle" d="M-2 -15 C1 -15 3 -12 3 -9 L-9 -9 C-12 -9 -12 -15 -9 -15 Z M-2 15 C1 15 3 12 3 9 L-9 9 C-12 9 -12 15 -9 15 Z"/>
+                    <path class="plane-body" d="M55 0 C51 -4 43 -6.2 32 -6.3 L-32 -5.1 C-42 -4.8 -51 -3 -58 -1.3 L-58 1.3 C-51 3 -42 4.8 -32 5.1 L32 6.3 C43 6.2 51 4 55 0 Z"/>
+                    <path class="plane-glass" d="M43 -3.2 Q47 -2 49 0 Q47 2 43 3.2 L41 2.2 L41 -2.2 Z"/>
+                    <path class="plane-detail" d="M-29 -2.8 L30 -3.3 M-29 2.8 L30 3.3 M-43 -1.8 L-54 -0.8 M-43 1.8 L-54 .8"/>
+                </g>
+                <animateMotion dur="15s" repeatCount="indefinite" rotate="auto">
+                    <mpath href="#planeRoute-mobile"/>
+                </animateMotion>
+            </g>
+        </svg>
+
+        <div class="hero-bottom">
+            <div class="hero-bottom-left">
+                <span class="small-line"></span>
+                <span>EXPLORE. DREAM. DISCOVER.</span>
+            </div>
+            <div class="hero-bottom-right">
+                <span>EUROPE COLLECTION</span>
+                <span class="bottom-dot"></span>
+                <span>2026 — 2027</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- INTRODUCTION -->
+    <section class="intro-section">
+        <div class="intro-label">
+            <span class="intro-line"></span>
+            A LITTLE MORE THAN A TRIP
+        </div>
+
+        <div class="intro-content">
+            <h2>The world is full of places <em>waiting for you.</em></h2>
+            <div class="intro-description">
+                <p>Every journey begins with a little curiosity. Discover remarkable destinations, find inspiration, and start planning memories that will stay with you.</p>
+                <a href="places.html" class="text-link">Discover destinations <span>↗</span></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- DESTINATION PHOTO CAROUSEL -->
+    <section class="gallery-section" id="destinations" aria-labelledby="galleryTitle">
+        <div class="gallery-heading">
+            <div>
+                <span class="gallery-label">A WORLD TO EXPLORE</span>
+                <h2 id="galleryTitle">Find your next <em>escape.</em></h2>
+                <p class="gallery-intro">A little inspiration for wherever the road takes you.</p>
+            </div>
+            <a href="places.html" class="text-link gallery-view-all">View all destinations <span aria-hidden="true">↗</span></a>
+        </div>
+
+        <div class="gallery-viewport">
+            
+            <div class="gallery-track" id="galleryTrack">
+                <article class="gallery-card">
+                    <a href="places.html?destination=italy" class="gallery-card-link" aria-label="Explore Italy">
+                        <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1000&q=85" alt="Colourful coastal village along the Italian Riviera" loading="lazy">
+                        <div class="gallery-card-content">
+                            <span>01 / ITALY</span>
+                            <h3>Somewhere in Italy</h3>
+                            <p>Coastal days and slow afternoons</p>
+                        </div>
+                    </a>
+                </article>
+
+                <article class="gallery-card">
+                    <a href="places.html?destination=switzerland" class="gallery-card-link" aria-label="Explore Switzerland">
+                        <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=85" alt="Wide mountain landscape in the Swiss Alps" loading="lazy">
+                        <div class="gallery-card-content">
+                            <span>02 / SWITZERLAND</span>
+                            <h3>Into the mountains</h3>
+                            <p>Fresh air and alpine horizons</p>
+                        </div>
+                    </a>
+                </article>
+
+                <article class="gallery-card">
+                    <a href="places.html?destination=france" class="gallery-card-link" aria-label="Explore France">
+                        <img src="https://images.unsplash.com/photo-1499856871958-5b9627545d1a?auto=format&fit=crop&w=1000&q=85" alt="Parisian street with classic French architecture" loading="lazy">
+                        <div class="gallery-card-content">
+                            <span>03 / FRANCE</span>
+                            <h3>Paris, mon amour</h3>
+                            <p>Art, cafés and timeless streets</p>
+                        </div>
+                    </a>
+                </article>
+
+                <article class="gallery-card">
+                    <a href="places.html?destination=austria" class="gallery-card-link" aria-label="Explore Austria">
+                        <img src="https://images.unsplash.com/photo-1519681393784-d120267933ba?auto=format&fit=crop&w=1000&q=85" alt="Snow-covered mountain peaks beneath a starry sky" loading="lazy">
+                        <div class="gallery-card-content">
+                            <span>04 / AUSTRIA</span>
+                            <h3>Chasing the snow</h3>
+                            <p>Mountain villages and winter magic</p>
+                        </div>
+                    </a>
+                </article>
+
+                <article class="gallery-card">
+                    <a href="places.html?destination=belgium" class="gallery-card-link" aria-label="Explore Belgium">
+                        <img src="https://images.unsplash.com/photo-1499346030926-9a72daac6c63?auto=format&fit=crop&w=1000&q=85" alt="Historic European town square and architecture" loading="lazy">
+                        <div class="gallery-card-content">
+                            <span>05 / BELGIUM</span>
+                            <h3>Little city wonders</h3>
+                            <p>Canals, cobblestones and charm</p>
+                        </div>
+                    </a>
+                </article>
+
+                <article class="gallery-card">
+                    <a href="places.html?destination=germany" class="gallery-card-link" aria-label="Explore Germany">
+                        <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=1000&q=85" alt="Historic German buildings beside a river" loading="lazy">
+                        <div class="gallery-card-content">
+                            <span>06 / GERMANY</span>
+                            <h3>Stories around every corner</h3>
+                            <p>Old towns and new discoveries</p>
+                        </div>
+                    </a>
+                </article>
+            </div>
+
+            <div class="gallery-controls" aria-label="Destination carousel controls">
+                <span class="gallery-counter" id="galleryCounter" aria-live="polite">01 <span>/ 06</span></span>
+                <div class="gallery-arrows">
+                    <button class="gallery-arrow" id="galleryPrev" type="button" aria-label="Previous destinations">&#8592;</button>
+                    <button class="gallery-arrow" id="galleryNext" type="button" aria-label="Next destinations">&#8594;</button>
+                </div>
+            </div>
+        </div>
+        <p class="gallery-caption">SIX PLACES. ENDLESS POSSIBILITIES.</p>
+    </section>
+
+    <!-- EDITORIAL FEATURE -->
+    <section class="story-section" aria-labelledby="storyTitle">
+        <div class="story-image-wrap">
+            <img src="https://images.unsplash.com/photo-1470770841072-f978cf4d019e?auto=format&fit=crop&w=1400&q=85" alt="Peaceful mountain lake surrounded by green alpine scenery" loading="lazy">
+            <span class="story-image-note">TAKE THE SCENIC ROUTE</span>
+        </div>
+        <div class="story-content">
+            <span class="section-kicker">THE BEAUTY IS IN THE JOURNEY</span>
+            <h2 id="storyTitle">Not just places. <em>Feelings.</em></h2>
+            <p>It's the quiet morning in a new city, the view you didn't expect, and the little café you wish you could keep a secret. Wanderly is here to help you find the places that become part of your story.</p>
+            <a href="places.html" class="text-link">Find your somewhere <span aria-hidden="true">↗</span></a>
+        </div>
+    </section>
+
+    <!-- DESTINATION HIGHLIGHTS -->
+    <section class="highlights-section" aria-labelledby="highlightsTitle">
+        <div class="highlights-heading">
+            <span class="section-kicker">A FEW GOOD REASONS TO GO</span>
+            <h2 id="highlightsTitle">Make room for <em>discovery.</em></h2>
+            <p>Every destination has its own rhythm. Find the kind of escape that feels like yours.</p>
+        </div>
+
+        <div class="highlight-grid">
+            <article class="highlight-card">
+                <span class="highlight-number">01</span>
+                <div class="highlight-icon" aria-hidden="true">✳</div>
+                <h3>For the curious</h3>
+                <p>Follow winding streets, uncover local stories and see familiar places from a different perspective.</p>
+                <a href="places.html" class="text-link">Explore places <span aria-hidden="true">↗</span></a>
+            </article>
+
+            <article class="highlight-card">
+                <span class="highlight-number">02</span>
+                <div class="highlight-icon" aria-hidden="true">⌁</div>
+                <h3>For the free spirits</h3>
+                <p>Trade the usual routine for mountain air, open landscapes and a little more room to wander.</p>
+                <a href="places.html" class="text-link">Find inspiration <span aria-hidden="true">↗</span></a>
+            </article>
+
+            <article class="highlight-card">
+                <span class="highlight-number">03</span>
+                <div class="highlight-icon" aria-hidden="true">✧</div>
+                <h3>For the planners</h3>
+                <p>Turn the daydream into a plan with travel options that help you get where you want to go.</p>
+                <a href="tickets.html" class="text-link">Explore tickets <span aria-hidden="true">↗</span></a>
+            </article>
+        </div>
+    </section>
+
+    <!-- TRAVEL QUOTE -->
+    <section class="quote-section" aria-label="Travel inspiration">
+        <span class="quote-mark" aria-hidden="true">“</span>
+        <blockquote>
+            <p>Collect moments, not just destinations.</p>
+        </blockquote>
+        <span class="quote-caption">A LITTLE REMINDER TO KEEP WANDERING</span>
+    </section>
+
+    <!-- PLAN YOUR JOURNEY CTA -->
+    <section class="journey-cta" aria-labelledby="journeyTitle">
+        <div class="journey-cta-content">
+            <span class="section-kicker">YOUR NEXT CHAPTER STARTS SOMEWHERE</span>
+            <h2 id="journeyTitle">The world won't <em>explore itself.</em></h2>
+            <p>Pick a destination, find your way there and make a few memories along the way.</p>
+            <div class="journey-cta-links">
+                <a href="places.html" class="hero-button">Explore destinations <span aria-hidden="true">↗</span></a>
+                <a href="tickets.html" class="text-link">Find travel options <span aria-hidden="true">↗</span></a>
+            </div>
+        </div>
+        <div class="journey-cta-image">
+            <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=1200&q=85" alt="Sunlight falling across a dramatic mountain range" loading="lazy">
+        </div>
+    </section>
+
+    <!-- EUROPE DESTINATION MAP: boundaries from Natural Earth, public domain (1:110m). -->
+    <section class="europe-section" aria-labelledby="europeTitle">
+        <div class="europe-heading">
+            <div>
+                <span class="section-kicker">EXPLORE EUROPE</span>
+                <h2 id="europeTitle">Where will you <em>go next?</em></h2>
+            </div>
+            <p>Choose one of the highlighted countries to discover the places, culture and experiences waiting there.</p>
+        </div>
+        <div class="europe-map-frame">
+            <svg class="europe-map" viewBox="0 0 960 590" xmlns="http://www.w3.org/2000/svg" aria-labelledby="europeMapTitle europeMapDesc">
+                <title id="europeMapTitle">European destination map</title>
+                <desc id="europeMapDesc">A map of Europe with country borders. Austria, Belgium, France, Germany, Italy and Switzerland link to their destination guides.</desc>
+                <rect width="960" height="590" class="map-sea"/>
+                <path class="map-country" data-country="RUS" d="M1021,204.1L1021.5,218.2L1010.8,228.2L1008.2,254.4L1029.9,265.3L1035.4,278.5L1062.5,291.9L1062.5,291.9L1058.5,304L1058.7,310.1L1051.8,312.2L1036.1,306.1L1031.8,307.6L1020.8,307.8L1012.5,302.3L997.6,305L990.6,312.1L986.4,309.8L963.1,309.7L941,315.9L927.7,317.8L927,320.8L902.2,311.8L883.4,310.7L866.9,303.8L875.8,296.8L880.7,276L870.1,271.2L886.6,255.4L884.5,251.3L873.9,259.2L870.8,250.4L875.4,242.2L887.4,235.6L886.7,228.3L879.3,218.8L880.2,206.5L877.6,200.9L856.6,202.3L849.3,205.4L838,199.3L829.6,206.1L811.1,205L810,201L802.6,194L792.3,196.4L789.2,190.6L791,185.5L779.4,176.9L767.3,182.9L763.3,183L761.6,188.6L756.7,189.2L756.7,189.2L749.9,177.2L745,171.3L746.8,168.8L756.7,166.5L760,160.7L754.9,156.4L745.8,155.3L745.5,151.5L739.5,149.2L728.3,138.2L729.3,132L725.4,122.8L712.9,121.1L707.5,125.2L704.5,120.6L691.2,118.5L684.6,107.3L681.2,97.6L674.7,94.2L677.9,86.5L670.1,68.1L674.7,54.4L672.2,51.2L672.2,51.2L681.2,36.8L667.9,29.7L667.9,29.7L682.3,-2.3L687.9,-16.8L688.4,-28.4L670.5,-38.6L670.4,-53.3L658.1,-66.6L659,-86.3L642.6,-107.7L645.9,-125.9L629.8,-136.9L627.1,-152.4L632.8,-156L643.4,-168.3L643.4,-168.3L648.8,-178.1L665.2,-169L687.6,-171.2L725.6,-159.3L735.7,-152.3L742.2,-139.1L737.9,-124.6L726.7,-113.7L684.1,-115.8L678.9,-111.2L697.7,-100.5L701.5,-91.1L709.4,-70.3L723.1,-68.2L732,-65.5L729.4,-75.8L720.8,-82.5L723.4,-92.3L749.2,-88.1L754.3,-96L742.4,-108.2L752.7,-136.2L760.6,-138.5L771.4,-135.2L769.2,-151L757,-159.6L754.9,-173.3L743.4,-183.1L767,-187L777.1,-178.3L768.9,-170.9L774.6,-160L784.2,-156.5L793.7,-167.1L788.6,-180.4L798.5,-198.4L812.4,-229.8L818,-232.3L818.9,-216.6L828.7,-220.4L829.2,-230L841.3,-239.4L845.4,-254.1L860.9,-249.2L858.9,-266.5L844.2,-271.4L842.7,-279.7L864.8,-289.3L877.6,-291.4L878.8,-291.4L1094.3,-55L1065.8,-21L1065.9,-11.8L1082.1,-6.5L1076.1,5.5L1081.6,8.4L1078.4,24.1L1103.9,22L1107.7,31.7L1092.6,42.7L1093.5,50L1073.4,51.8L1056.9,64.6L1050.6,80L1032.9,81.9L1000.8,85.7L983.9,96.9L972.1,130.4L978.3,144.5L960.3,140.7L961.9,166.1L967.4,167.9L967.9,185.7L985.2,192.6L994,187L1008.8,194.7L1012.9,204.8ZM635.3,169.9L613.1,173.8L597.8,173.5L599.4,164L614.9,154.8L627.9,156.5L633.7,158.9L633.4,164.8ZM816.9,305.1L818.9,298.9L830.2,299.9L834.9,299.2L838,302.5L840.3,302.4L841,304L849.5,306.4L863.2,300.1L863.1,308.1L849.1,317.1L833.8,335.2L824.5,333.8L824.5,323.3L807.2,322.4L808.5,317.8L819.8,306.8Z"><title>Russia</title></path>
+                <path class="map-country" data-country="NOR" d="M643.4,-168.3L632.8,-156L627.1,-152.4L626.4,-168.4L614.6,-174.7L604.7,-164.6L604.4,-147.7L598.9,-136.4L589.3,-140.1L579.2,-137.1L568.5,-147.4L564.7,-140.9L559.9,-139.3L560.7,-124.6L545,-126.3L544.1,-113.7L536.2,-113L532,-96.8L525.2,-71.9L512.9,-40.4L516.7,-33.1L513.8,-24.4L504.4,-24.4L498.8,-3.9L500.2,24.6L507,35.2L504.4,60.4L495.9,75.3L491.3,87.6L483.9,74.6L462,99L447,103.5L432.1,91.9L429.6,68.9L429.6,19.5L439.6,6.3L466,-10.8L484.9,-33.1L501.1,-63.8L519.8,-107.2L532.4,-124.9L551.2,-155.2L566.6,-167.3L579.2,-168.1L587,-188.7L600.4,-190.5L612.2,-198L639.1,-188.1L631.3,-179.6Z"><title>Norway</title></path>
+                <path class="map-country" data-country="ISR" d="M944.5,561L943.8,568.6L936.5,568L937.7,583.1L942.9,583.8L939.4,588.3L940.5,594L947.9,588.3L951.2,596.2L953.9,632.8L950.2,628L929.7,600.9L929.7,600.9L929.7,600.9L932.5,592.2L930.9,591.5L932.3,580.1L930.4,563.3L931,557.2L931.4,556.8L937.2,554.8L937.5,550.6L942,548.7L945.3,557L944.1,561Z"><title>Israel</title></path>
+                <path class="map-country" data-country="LBN" d="M942,548.7L937.5,550.6L937.2,554.8L931.4,556.8L931.6,537.9L934.8,520.4L934.9,519.6L942.8,517.9L948.5,524.8L942.1,535.9Z"><title>Lebanon</title></path>
+                <path class="map-country" data-country="PSX" d="M947.9,588.3L940.5,594L939.4,588.3L942.9,583.8L937.7,583.1L936.5,568L943.8,568.6L948.3,581.2Z"><title>Palestine</title></path>
+                <path class="map-country" data-country="TUN" d="M470.1,695L462.4,655.3L451.1,646.2L451.1,640.9L436.5,627.5L435.4,611.1L446.8,599.3L451.4,581.5L449.1,560.9L452.9,549.9L471.6,541.5L483.6,544.1L483.1,555L497.6,546.9L498.9,551L490.4,561.7L490.4,571.7L496.5,577L494.4,595.7L482.7,606.7L486.2,618.6L495.5,618.9L500.2,629.2L507.2,632.5L506.5,649.3L497.6,655.7L491.9,662.9L479.1,671.4L481.1,680.5L479.4,689.9Z"><title>Tunisia</title></path>
+                <path class="map-country" data-country="DZA" d="M110,713.4L111.5,709.2L111.9,707.8L118.3,682L152.7,673.5L172.3,674.5L189,671.9L198.4,662.5L221.9,658.1L225.7,642.2L236.7,642.3L246.4,635.7L271,636L275.6,628.1L271.5,622.7L268.9,599L269.9,585.8L265.5,571L284.1,561.9L303.4,560.9L315.4,553.6L332.8,549.1L362.3,548.3L390.8,548.8L399.3,552.6L415.9,545L434.3,545.7L441.1,550.9L452.9,549.9L449.1,560.9L451.4,581.5L446.8,599.3L435.4,611.1L436.5,627.5L451.1,640.9L451.1,646.2L462.4,655.3L470.1,695L476.2,714.6L477.3,725L473.7,743.2L475.1,753.5L472.5,765.8L474.2,780L466.1,789.5L478.2,806.1L478.9,815.9L486.4,828.7L496.1,824.4L512.8,834.8L522.4,849.1L448.9,893.7L396.7,928.9L310.1,922.2L303.6,918.2L299.6,906.6L233.5,846.2L172.4,784.1Z"><title>Algeria</title></path>
+                <path class="map-country" data-country="JOR" d="M943.8,568.6L944.5,561L966.8,562L991.8,527.2L1008.8,549L1006.8,553.4L976,577.5L1001.6,591.2L997.1,597.1L996.8,605.1L984.2,613.2L982.7,622.3L977.2,631.7L955.6,635.6L953.9,632.8L951.2,596.2L947.9,588.3L948.3,581.2Z"><title>Jordan</title></path>
+                <path class="map-country" data-country="SYR" d="M944.5,561L944.1,561L945.3,557L942,548.7L942.1,535.9L948.5,524.8L942.8,517.9L934.9,519.6L927.7,504.6L928.7,494.8L931.4,488.7L934.1,482.6L930.8,471.1L937.5,473L953.1,460.5L963.1,460.9L976.2,455.4L991.2,440.2L999.8,436.8L1016.2,425.7L1013.8,441.5L1007.3,450.3L1015.3,464L1019.8,490.7L991.8,527.2L966.8,562Z"><title>Syria</title></path>
+                <path class="map-country" data-country="SWE" d="M491.3,87.6L495.9,75.3L504.4,60.4L507,35.2L500.2,24.6L498.8,-3.9L504.4,-24.4L513.8,-24.4L516.7,-33.1L512.9,-40.4L525.2,-71.9L532,-96.8L536.2,-113L544.1,-113.7L545,-126.3L560.7,-124.6L559.9,-139.3L564.7,-140.9L577,-131.7L592.2,-119L598.6,-85.6L603.1,-77.7L589,-69L582.7,-52.5L586.1,-39.6L573.7,-20.2L557.2,0.4L552.9,31.2L561.8,45.5L573.1,56.1L566,81L555.1,87.1L554,122.9L549,143.1L534.7,142.1L529,159.1L515.2,160.8L510.7,141L500.3,117.3Z"><title>Sweden</title></path>
+                <path class="map-country" data-country="BLR" d="M691.2,118.5L704.5,120.6L707.5,125.2L712.9,121.1L725.4,122.8L729.3,132L728.3,138.2L739.5,149.2L745.5,151.5L745.8,155.3L754.9,156.4L760,160.7L756.7,166.5L746.8,168.8L745,171.3L749.9,177.2L756.7,189.2L756.7,189.2L746.5,193.5L743.9,199L746,209.4L740.4,208.8L729.3,212.9L724.7,209L720.9,213.8L715.4,212.1L705.3,214.1L690.1,212.5L676.9,213.6L667.2,216.1L661.3,223L655.3,224.9L653.4,215.8L647.8,207L654.5,201.4L653,193.1L648.2,185.9L646,176.9L657.7,174.8L669.3,164.3L669.5,152.1L677.8,143.4L674.6,134.5L680.8,129.4Z"><title>Belarus</title></path>
+                <path class="map-country" data-country="UKR" d="M756.7,189.2L761.6,188.6L763.3,183L767.3,182.9L779.4,176.9L791,185.5L789.2,190.6L792.3,196.4L802.6,194L810,201L811.1,205L829.6,206.1L838,199.3L849.3,205.4L856.6,202.3L877.6,200.9L880.2,206.5L879.3,218.8L886.7,228.3L887.4,235.6L875.4,242.2L870.8,250.4L873.9,259.2L863.8,265L857.3,274.7L845,280.4L835.9,292L840.3,302.4L838,302.5L834.9,299.2L830.2,299.9L818.9,298.9L816.9,305.1L814.3,303.5L791.1,305.2L787.9,298L775.8,304.2L773.8,316.8L766.9,334.8L759.5,333.1L753.6,338.1L746.3,336L749.3,332.8L750,325.2L752.2,317.7L750.3,314.3L752.8,312L754.9,314.4L763.3,312.8L766.6,310.3L763.4,308.9L763.6,305.6L757.3,301.8L753.1,293.9L747.2,291.9L746.4,284.7L738.8,280.9L733,281.5L721.5,277.6L713,281.7L710.4,285.5L704.7,286.8L702.3,292.3L692.5,296.5L688.5,300.6L681,296.8L672.2,298.5L663.2,297.7L658,303.2L656.1,297.8L647.5,293.5L648.8,284.7L651.7,278.7L654.8,279.4L649.8,270.7L658.8,251.4L664.9,247.8L665.2,241.7L655.3,224.9L661.3,223L667.2,216.1L676.9,213.6L690.1,212.5L705.3,214.1L715.4,212.1L720.9,213.8L724.7,209L729.3,212.9L740.4,208.8L746,209.4L743.9,199L746.5,193.5Z"><title>Ukraine</title></path>
+                <path class="map-country" data-country="POL" d="M646,176.9L648.2,185.9L653,193.1L654.5,201.4L647.8,207L653.4,215.8L655.3,224.9L665.2,241.7L664.9,247.8L658.8,251.4L649.8,270.7L654.8,279.4L651.7,278.7L637.5,272.8L628.3,277.2L621.6,276L614.2,281.6L606.4,275.1L601.2,278.6L600.3,277.4L592.9,267.9L582.8,267.7L580.9,261.3L571.5,259.9L570,265.4L562.4,261.7L562.8,255.9L552.7,254.9L546,248.6L539.8,235.6L540.3,228.3L536.5,217.3L531.5,210.1L534.7,204.3L531.1,193.8L539.2,187.1L557.6,176L572.1,167.5L584.6,169.7L586.1,174.7L597.8,173.5L613.1,173.8L635.3,169.9L641.9,171Z"><title>Poland</title></path>
+                <path class="map-country" data-country="HUN" d="M647.5,293.5L656.1,297.8L658,303.2L650.3,309L645.9,324.1L639.4,339.5L628.4,345.1L619.3,345.4L608.9,352.2L608.9,352.2L603.8,356L591.4,353.3L579.6,345.4L574.8,343.2L571.4,336.4L569,336.4L572.6,322.5L569.4,318.2L577.4,317.4L577.6,308.8L585.3,313.5L590.7,315.2L602.1,311.3L602.8,307L608.2,305.7L614.6,301.6L616.2,302.8L622.4,299.3L624.9,294L629.2,292L644.9,296.1Z"><title>Hungary</title></path>
+                <path class="map-country" data-country="MDA" d="M710.4,285.5L713,281.7L721.5,277.6L733,281.5L738.8,280.9L746.4,284.7L747.2,291.9L753.1,293.9L757.3,301.8L763.6,305.6L763.4,308.9L766.6,310.3L763.3,312.8L754.9,314.4L752.8,312L750.3,314.3L752.2,317.7L750,325.2L749.3,332.8L746.3,336L741.4,327.3L740.7,318.2L738.1,309.4L727.1,299.2L720.7,291.6L715,286.5Z"><title>Moldova</title></path>
+                <path class="map-country" data-country="ROU" d="M746.3,336L753.6,338.1L759.5,333.1L766.9,334.8L768.7,340L762.8,346.2L758,345.5L760.2,371.2L751,371.2L738.4,366.3L722.1,375.1L715.9,381.9L693.7,385.3L681.6,384.2L676.1,386.7L670.3,378.9L666.9,375.8L669.8,371.7L665.7,369.7L661.8,375.1L652.2,370.5L649.7,362.1L640.1,358.5L637.5,352.2L628.4,345.1L639.4,339.5L645.9,324.1L650.3,309L658,303.2L663.2,297.7L672.2,298.5L681,296.8L688.5,300.6L692.5,296.5L702.3,292.3L704.7,286.8L710.4,285.5L715,286.5L720.7,291.6L727.1,299.2L738.1,309.4L740.7,318.2L741.4,327.3Z"><title>Romania</title></path>
+                <path class="map-country" data-country="LTU" d="M674.6,134.5L677.8,143.4L669.5,152.1L669.3,164.3L657.7,174.8L646,176.9L641.9,171L635.3,169.9L633.4,164.8L633.7,158.9L627.9,156.5L614.9,154.8L609.7,137.7L622,129.2L641.5,127.1L652.4,122.9L654.9,126.9L661.3,126.9Z"><title>Lithuania</title></path>
+                <path class="map-country" data-country="LVA" d="M674.7,94.2L681.2,97.6L684.6,107.3L691.2,118.5L680.8,129.4L674.6,134.5L661.3,126.9L654.9,126.9L652.4,122.9L641.5,127.1L622,129.2L609.7,137.7L607.8,122L611.3,108L620.7,99.1L632.3,113.1L641.3,111L640.4,94.7L649.1,89.1L654.4,90.7L665.6,96.2Z"><title>Latvia</title></path>
+                <path class="map-country" data-country="EST" d="M672.2,51.2L672.2,51.2L674.7,54.4L670.1,68.1L677.9,86.5L674.7,94.2L665.6,96.2L654.4,90.7L649.1,89.1L640.4,94.7L639.3,82.2L635.8,85.6L627.5,79.5L624.3,67.6L636.7,59.3L649.4,53.5L661.6,54.4L672.2,51.2Z"><title>Estonia</title></path>
+                <path class="map-country" data-country="BGR" d="M670.3,378.9L676.1,386.7L681.6,384.2L693.7,385.3L715.9,381.9L722.1,375.1L738.4,366.3L751,371.2L760.2,371.2L754.6,381.6L752.7,397.6L760.5,408.1L746.7,408.5L732.5,418.6L734.6,428.9L720.8,433.9L708.4,428.9L697,437L685.3,438.5L681.8,424.9L672.9,419.5L674.9,416.1L672.8,413.9L674.3,406.9L678.9,399.4L670,391.6L667.4,384.3Z"><title>Bulgaria</title></path>
+                <path class="map-country" data-country="GRC" d="M765.5,554.3L764.7,561L740.1,568.1L739.5,564.6L717.5,564.5L719.1,554.9L729.9,560.2L743.1,556.3L756.3,555.1L756.6,558.9ZM685.3,438.5L697,437L708.4,428.9L720.8,433.9L734.6,428.9L732.5,418.6L741.3,422.4L739.3,436.4L736.1,439.6L726.4,441L717.8,440.8L699.8,449.9L713,459.5L705.6,464.5L696.6,466.2L686.2,456.9L684,462L689.8,473.9L699.7,482.4L694.3,488.1L705.2,496.1L714.5,500.7L717.1,512.5L700.6,509.8L707.5,519.7L697.2,523.8L706.9,541.3L695.6,543.6L680.1,536.6L671.1,520.6L666.1,507L658.2,498.2L648.1,487.3L646.1,481.5L652.2,470.2L652.2,463.2L657,459.4L656.5,453.8L666.5,450.4L671.8,444.8L680.5,443.8L682.4,439.7Z"><title>Greece</title></path>
+                <path class="map-country" data-country="TUR" d="M1054,408.7L1048.3,415.7L1040.5,413.4L1021.4,419.5L1016.2,425.7L999.8,436.8L991.2,440.2L976.2,455.4L963.1,460.9L953.1,460.5L937.5,473L930.8,471.1L934.1,482.6L931.4,488.7L928.7,494.8L919.3,487.8L922.7,477.9L913.4,483.2L898.1,483.3L890.8,498.9L866.4,509.3L849.6,502.4L831.5,506.9L830.1,516.6L819.2,522.3L800.1,515.5L781.9,520.4L767.1,502L752.4,493.1L756.6,475.1L744.2,467.5L757.3,443.6L781.3,436.7L783.7,419.4L813.8,414L828.2,395.3L843.9,384L868.4,375.2L899.4,379.8L923.8,379.1L939.8,369L953.2,365.3L966,347.6L980.9,339.6L999.2,342.4L1005,347.9L1008.1,357.9L1021.3,357.3L1029.8,360L1022.5,370.5L1038,390.1L1038,397.5L1054,408.7ZM732.5,418.6L746.7,408.5L760.5,408.1L764.3,415.6L779.4,418.8L777.9,424.6L759.7,430.3L754.6,438.3L744,452.5L736.9,443.9L736.1,439.6L739.3,436.4L741.3,422.4Z"><title>Turkey</title></path>
+                <path class="map-country" data-country="ALB" d="M656.5,453.8L657,459.4L652.2,463.2L652.2,470.2L646.1,481.5L643.2,480.4L642.2,475.8L632.3,469.9L629.7,460L629.2,445.4L630.5,438.6L627.5,435.7L627.5,435.7L625.6,429.1L630.9,417.9L632.4,421.7L636.4,419.3L640.4,424.5L644.4,426.1L646.6,433.6L646.6,433.6L645.6,441L649.1,449.7Z"><title>Albania</title></path>
+                <path class="map-country" data-country="HRV" d="M574.8,343.2L579.6,345.4L591.4,353.3L603.8,356L608.9,352.2L613.4,359.9L618.8,365.3L614.1,373.8L606.9,370L596.7,371.4L583.6,369.2L576.8,370.3L574,375L568.2,370.6L565.8,379.5L573.9,388.8L577.8,395L585.4,402.2L591.7,406.3L598.4,414.5L612.9,421L611.6,424.7L611.6,424.7L596.2,418.5L586.5,411.8L572,406.8L558.1,392.3L561,390.5L553.6,382.1L552.8,375L543.1,372.3L539,381.6L534.3,374.8L534.3,367.5L534.8,367.1L545.1,367.3L547.5,363.6L552.8,366.7L558.6,366.7L558.1,360.8L563,358.3L563.8,349.7Z"><title>Croatia</title></path>
+                <path class="map-country" data-country="LUX" d="M426.8,269.9L429.3,274.8L428,283.9L424.1,284.2L421.2,282.2L423.3,270.5Z"><title>Luxembourg</title></path>
+                <path class="map-country" data-country="NLD" d="M441.3,200.2L443.4,207.4L439.4,226.4L435.8,234.2L428.1,233.8L429.1,255.9L422.1,250.6L414.4,240.9L402,244.3L392.6,241.9L392.6,241.9L399.8,236.7L413.3,206.8L431,199.1Z"><title>Netherlands</title></path>
+                <path class="map-country" data-country="PRT" d="M183,406.7L189.9,402.9L196.8,401.5L198.2,412.5L207.2,414.7L210.5,412.7L219.3,415.5L221.2,426.9L212.8,430.8L208.9,446.9L205.6,449.4L202.7,459L195.4,459.1L198.8,473.1L191.1,485.7L195.3,493.2L191.7,498.4L183.8,504.7L183.5,512L175.5,515.8L167.4,510.7L158.2,510.8L164.9,495.1L166.7,482L159.9,478.2L158.1,469.3L163,456.1L171.4,450.3L174.7,442.3L181.1,430.8L183,422L181.9,413.8Z"><title>Portugal</title></path>
+                <path class="map-country" data-country="ESP" d="M183.5,512L183.8,504.7L191.7,498.4L195.3,493.2L191.1,485.7L198.8,473.1L195.4,459.1L202.7,459L205.6,449.4L208.9,446.9L212.8,430.8L221.2,426.9L219.3,415.5L210.5,412.7L207.2,414.7L198.2,412.5L196.8,401.5L189.9,402.9L183,406.7L187.6,392.3L183.8,381.8L208.6,372.5L225.9,380.5L246,384.8L261.2,391.5L274,392.8L298.3,397.7L303,406.8L329.9,420.3L336.1,416.5L352.4,428.1L370.7,427.2L370.4,439.5L354,452.1L333.1,454.2L330.8,461.1L319.5,471.5L310.8,487.8L315.6,500.8L304.7,508.9L299.1,522.2L285.8,524.5L271.2,539L249.5,535.5L233.4,532.1L221.3,537.4L213.1,544L205.1,540.5L200.4,532L198.3,518.9Z"><title>Spain</title></path>
+                <path class="map-country" data-country="IRL" d="M280.9,171.1L279.7,186.2L266.2,202.4L241.1,209.1L224.1,201.3L239.8,182.8L239,160.5L259.3,148.8L270.6,141.5L270.4,153L265.3,163.4L272.8,164.8Z"><title>Ireland</title></path>
+                <path class="map-country" data-country="DNK" d="M479.1,169.4L471.3,172.6L462.2,169.7L457.6,157.9L457.8,136.4L459.9,130.7L463.3,124.4L473.4,123.3L477.4,117.5L486.6,111.5L486.2,122.3L482.9,129.2L484.3,135.2L490.6,138.3L487.9,146.3L484.3,144L475.8,159.2ZM507.9,145.2L512,155.7L505.3,172.9L492.5,161.3L490.7,152.6Z"><title>Denmark</title></path>
+                <path class="map-country" data-country="GBR" d="M280.9,171.1L272.8,164.8L265.3,163.4L270.4,153L270.6,141.5L280.6,142.9L290.4,158.4ZM316.9,188.2L317,188.2L320.9,176.5L315.1,162.3L315,162L301.2,155.6L299.5,149.4L305.6,141.1L303,134.6L294.6,143L298.2,123L294.7,111.3L303.4,90.8L315.4,75.8L323.8,79.2L337.2,79.8L321.3,100.2L333.2,99.4L345.4,101.6L339.6,118.1L326.1,135L337.9,138.4L338.5,140.7L345.2,166.9L353,171.4L357.3,196.2L359.8,204.9L374.5,210.7L371.5,223.8L364.2,229.2L368.1,240.6L355,250L337.5,247.4L314.2,249.6L308.8,244.5L298.4,252.6L286.6,247.9L275.8,253.9L269.7,248.3L293.2,230.6L305.5,228.4L305.4,228.3L286.1,221L284.2,212.1L298.6,208.4L294,195.9L299,182.9Z"><title>United Kingdom</title></path>
+                <path class="map-country" data-country="GEO" d="M927,320.8L927.7,317.8L941,315.9L963.1,309.7L986.4,309.8L990.6,312.1L997.6,305L1012.5,302.3L1020.8,307.8L1031.8,307.6L1029.6,312.1L1041.9,318.5L1041.1,321.7L1032.9,324.7L1019.6,324.7L1017.7,329.6L999.2,342.4L980.9,339.6L966,347.6L964.4,338.4L954.9,326.8L943.5,323.4L934.7,324.5Z"><title>Georgia</title></path>
+                <path class="map-country" data-country="SVN" d="M535,345.9L547.1,346.8L554,341.6L566.6,340.1L569,336.4L571.4,336.4L574.8,343.2L563.8,349.7L563,358.3L558.1,360.8L558.6,366.7L552.8,366.7L547.5,363.6L545.1,367.3L534.8,367.1L537.9,365.1L534,356.3Z"><title>Slovenia</title></path>
+                <path class="map-country" data-country="FIN" d="M627.1,-152.4L629.8,-136.9L645.9,-125.9L642.6,-107.7L659,-86.3L658.1,-66.6L670.4,-53.3L670.5,-38.6L688.4,-28.4L687.9,-16.8L682.3,-2.3L667.9,29.7L667.9,29.7L667.9,29.7L649.7,35.7L633.1,47.1L616.9,54.7L608.9,44.3L597.8,39L596.8,17.8L589,-0.6L591.8,-13.7L598.2,-28.5L615.1,-55.5L620.2,-61.2L617.4,-70L603.1,-77.7L598.6,-85.6L592.2,-119L577,-131.7L564.7,-140.9L568.5,-147.4L579.2,-137.1L589.3,-140.1L598.9,-136.4L604.4,-147.7L604.7,-164.6L614.6,-174.7L626.4,-168.4Z"><title>Finland</title></path>
+                <path class="map-country" data-country="SVK" d="M651.7,278.7L648.8,284.7L647.5,293.5L644.9,296.1L629.2,292L624.9,294L622.4,299.3L616.2,302.8L614.6,301.6L608.2,305.7L602.8,307L602.1,311.3L590.7,315.2L585.3,313.5L577.6,308.8L575.6,301.7L576.4,298.9L577.9,294.2L584.1,293.9L588.5,291.3L588.7,289.3L591.2,288L591.6,283.2L594.6,281.9L596.3,277.9L600.3,277.4L601.2,278.6L606.4,275.1L614.2,281.6L621.6,276L628.3,277.2L637.5,272.8Z"><title>Slovakia</title></path>
+                <path class="map-country" data-country="CZE" d="M546,248.6L552.7,254.9L562.8,255.9L562.4,261.7L570,265.4L571.5,259.9L580.9,261.3L582.8,267.7L592.9,267.9L600.3,277.4L596.3,277.9L594.6,281.9L591.6,283.2L591.2,288L588.7,289.3L588.5,291.3L584.1,293.9L577.9,294.2L576.4,298.9L569.7,295.6L563.3,297.2L552.2,291.6L547.4,293.5L540.2,302.6L529.6,296.4L521.4,287.7L514.3,282.9L512.6,274.1L510,268L519.6,263.1L524.3,257.7L533.6,253.1L536.7,249L540.3,251.2Z"><title>Czechia</title></path>
+                <path class="map-country" data-country="SAU" d="M955.6,635.6L977.2,631.7L982.7,622.3L984.2,613.2L996.8,605.1L997.1,597.1L1001.6,591.2L976,577.5L1006.8,553.4L1008.8,549L1031.8,545.8L1063.6,548.5L1131.7,565.3L1164.6,550.2L1180.9,543.8L1190.4,550.7L1202.2,543.4L1218.5,556.4L1229.6,555.9L1236.6,561L1253.2,562.2L1259.1,569.6L1261.2,577.1L1267.4,582.3L1275.8,584.7L1282,589.7L1287.6,592.9L1295.3,593.5L1299.4,589.1L1307.4,594.4L1310.9,598.5L1330.3,614L1390.5,588.2L1391.2,581.7L1408.8,589.5L1423.7,636.6L1139.9,794.1L1134.7,791.9L1124,792.2L1101.9,777.1L1093.3,763L1088.9,749.9L1067.9,730.7L1055.4,726L1043.1,725.7L1032,715.9L1031.2,710.6L1021.6,701.6L1014.2,699L1000.9,685.9L983.1,673L968.4,661.8L959.1,665.1L958,652.5L956.3,644.8Z"><title>Saudi Arabia</title></path>
+                <path class="map-country" data-country="CYN" d="M876.4,528.1L877.6,527.6L878.4,521.9L890.6,518.3L903.7,507L895.4,519.6L897.9,523L895.9,522.9L893.2,525.5L890.5,525.9L889.9,527L888.9,525L887.3,524.1L884,525L879.9,528.2Z"><title>Northern Cyprus</title></path>
+                <path class="map-country" data-country="CYP" d="M876.4,528.1L879.9,528.2L884,525L887.3,524.1L888.9,525L889.9,527L890.5,525.9L893.2,525.5L895.9,522.9L897.9,523L899,524.5L884.4,538.5L875.2,538.5L868.6,531.4Z"><title>Cyprus</title></path>
+                <path class="map-country" data-country="MAR" d="M265.5,571L269.9,585.8L268.9,599L271.5,622.7L275.6,628.1L271,636L246.4,635.7L236.7,642.3L225.7,642.2L221.9,658.1L198.4,662.5L189,671.9L172.3,674.5L152.7,673.5L118.3,682L111.9,707.8L108.9,707L106.3,718.8L94.1,716.4L86.5,719.7L77.7,717.2L71.5,712.4L54.5,710.1L43.1,725.1L36.6,724.8L18.8,749.5L-16.6,764.2L-33.4,792.3L-45.2,799.4L-50.4,806.5L-97.3,791.5L-97.7,791.3L-92.8,781.5L-82.8,778.5L-72,769.6L-70.6,761.7L-58.1,748.9L-42.1,739.1L-34.2,737.9L-24.6,727.1L-20.2,715.8L-8.6,704.9L6.8,701.4L26.1,683.4L26.5,683.2L38.7,678L57,681.1L76.2,670.7L87.2,667.7L107.8,654.1L110.4,626.2L122.2,609.8L127.5,599.3L142.7,588L162.8,582.7L178,577L194.6,557.8L202.8,546L215.4,548.8L224,559.9L240.8,561.6L257.9,569.5Z"><title>Morocco</title></path>
+                <path class="map-country" data-country="BIH" d="M612.9,421L598.4,414.5L591.7,406.3L585.4,402.2L577.8,395L573.9,388.8L565.8,379.5L568.2,370.6L574,375L576.8,370.3L583.6,369.2L596.7,371.4L606.9,370L614.1,373.8L614.1,373.8L619.5,373.1L616.9,382.8L625.1,389.9L624.2,400L620.8,401.4L618.1,403.7L613.8,409.2Z"><title>Bosnia and Herzegovina</title></path>
+                <path class="map-country" data-country="MKD" d="M672.9,419.5L681.8,424.9L685.3,438.5L682.4,439.7L680.5,443.8L671.8,444.8L666.5,450.4L656.5,453.8L649.1,449.7L645.6,441L646.6,433.6L646.6,433.6L648.6,433.4L648.7,429.1L657.3,424.4L660.7,423.1L665.8,421Z"><title>North Macedonia</title></path>
+                <path class="map-country" data-country="SRB" d="M608.9,352.2L608.9,352.2L619.3,345.4L628.4,345.1L637.5,352.2L640.1,358.5L649.7,362.1L652.2,370.5L661.8,375.1L665.7,369.7L669.8,371.7L666.9,375.8L670.3,378.9L667.4,384.3L670,391.6L678.9,399.4L674.3,406.9L672.8,413.9L674.9,416.1L672.9,419.5L665.8,421L660.7,423.1L659.9,421.6L661.4,418.8L662.3,413.5L660.1,413.9L656.5,410.5L653.9,409.9L651.4,406.9L648.3,406L645.7,403.4L643.2,405L642,412.2L638.6,414.2L639.6,412.3L633.2,408.7L627.8,407.1L625.2,404.5L620.8,401.4L624.2,400L625.1,389.9L616.9,382.8L619.5,373.1L614.1,373.8L614.1,373.8L618.8,365.3L613.4,359.9Z"><title>Republic of Serbia</title></path>
+                <path class="map-country" data-country="MNE" d="M636.4,419.3L632.4,421.7L630.9,417.9L625.6,429.1L627.5,435.7L624,434.4L618.8,428.1L611.6,424.7L612.9,421L613.8,409.2L618.1,403.7L620.8,401.4L625.2,404.5L627.8,407.1L633.2,408.7L639.6,412.3L638.6,414.2Z"><title>Montenegro</title></path>
+                <path class="map-country" data-country="KOS" d="M646.6,433.6L644.4,426.1L640.4,424.5L636.4,419.3L638.6,414.2L642,412.2L643.2,405L645.7,403.4L648.3,406L651.4,406.9L653.9,409.9L656.5,410.5L660.1,413.9L662.3,413.5L661.4,418.8L659.9,421.6L660.7,423.1L657.3,424.4L648.7,429.1L648.6,433.4Z"><title>Kosovo</title></path>
+                <a class="map-country-link" href="places.html?destination=france" aria-label="Explore France">
+                    <path class="map-country map-highlight" data-country="FRA" d="M428,283.9L434.2,289.7L453.9,294.3L446.4,308.4L444.2,323.3L440.1,326.8L433.8,324.6L434,329.9L423,341.2L422.2,350.7L429.3,347.8L433.9,357.2L433,363.1L437.1,371.2L431.7,377.4L434.8,393.8L442.9,396.8L440.9,405.9L426.5,417.2L396.6,409.7L373.7,414.7L370.7,427.2L352.4,428.1L336.1,416.5L329.9,420.3L303,406.8L298.3,397.7L308,386.4L317.2,345.4L305.9,321.3L297.3,309L277.6,297.2L279.2,281.9L297.7,280.7L319.6,289.9L319.1,265.8L330.4,276.6L363.8,264.6L369.8,248L381.7,245L382.9,252.5L389,253.5L394.4,262.4L402.9,273L409.9,271.9L421.2,282.2L424.1,284.2ZM460.5,428.9L470.6,421L473.1,439.1L467.7,455.5L460.6,451L457.2,436.7Z"><title>France</title></path>
+                </a>
+                <a class="map-country-link" href="places.html?destination=austria" aria-label="Explore Austria">
+                    <path class="map-country map-highlight" data-country="AUT" d="M577.6,308.8L577.4,317.4L569.4,318.2L572.6,322.5L569,336.4L566.6,340.1L554,341.6L547.1,346.8L535,345.9L514.2,341.3L510.8,334.1L496.7,338.1L495.1,342.1L486.4,339.2L479,338.6L472.6,334.8L474.8,329.7L474.2,325.9L478.5,324.8L485.7,330.6L487.7,325.1L500.2,325.8L510.2,321.8L517,322.2L521.6,326.3L522.8,322.7L520.3,309.1L525.1,306.3L529.6,296.4L540.2,302.6L547.4,293.5L552.2,291.6L563.3,297.2L569.7,295.6L576.4,298.9L575.6,301.7Z"><title>Austria</title></path>
+                </a>
+                <a class="map-country-link" href="places.html?destination=germany" aria-label="Explore Germany">
+                    <path class="map-country map-highlight" data-country="DEU" d="M531.1,193.8L534.7,204.3L531.5,210.1L536.5,217.3L540.3,228.3L539.8,235.6L546,248.6L540.3,251.2L536.7,249L533.6,253.1L524.3,257.7L519.6,263.1L510,268L512.6,274.1L514.3,282.9L521.4,287.7L529.6,296.4L525.1,306.3L520.3,309.1L522.8,322.7L521.6,326.3L517,322.2L510.2,321.8L500.2,325.8L487.7,325.1L485.7,330.6L478.5,324.8L474.2,325.9L459.2,319.3L456.2,323.8L444.2,323.3L446.4,308.4L453.9,294.3L434.2,289.7L428,283.9L429.3,274.8L426.8,269.9L429.1,255.9L428.1,233.8L435.8,234.2L439.4,226.4L443.4,207.4L441.3,200.2L443.9,195.8L454.4,195L456.6,199.7L465.2,189.5L462.5,181.6L462.2,169.7L471.3,172.6L479.1,169.4L479.3,177.6L491.6,182.4L491.6,189.8L504,185.7L510.8,179.7L525,187.4Z"><title>Germany</title></path>
+                </a>
+                <a class="map-country-link" href="places.html?destination=switzerland" aria-label="Explore Switzerland">
+                    <path class="map-country map-highlight" data-country="CHE" d="M474.2,325.9L474.8,329.7L472.6,334.8L479,338.6L486.4,339.2L485.3,347.8L478.9,351.4L468.2,348.7L464.9,357.1L457.9,357.7L455.5,354.3L447.1,361.2L440,361.9L433.9,357.2L429.3,347.8L422.2,350.7L423,341.2L434,329.9L433.8,324.6L440.1,326.8L444.2,323.3L456.2,323.8L459.2,319.3Z"><title>Switzerland</title></path>
+                </a>
+                <a class="map-country-link" href="places.html?destination=belgium" aria-label="Explore Belgium">
+                    <path class="map-country map-highlight" data-country="BEL" d="M429.1,255.9L426.8,269.9L423.3,270.5L421.2,282.2L409.9,271.9L402.9,273L394.4,262.4L389,253.5L382.9,252.5L381.7,245L392.6,241.9L392.6,241.9L392.6,241.9L402,244.3L414.4,240.9L422.1,250.6Z"><title>Belgium</title></path>
+                </a>
+                <a class="map-country-link" href="places.html?destination=italy" aria-label="Explore Italy">
+                    <path class="map-country map-highlight" data-country="ITA" d="M486.4,339.2L495.1,342.1L496.7,338.1L510.8,334.1L514.2,341.3L535,345.9L534,356.3L537.9,365.1L526.1,362.6L514.4,370.5L515.6,380.9L513.9,386.9L519.2,397.5L533.9,407.5L542.5,424.6L560.9,440.5L573.2,439.5L577.5,443.8L573.4,448.4L588.2,454.8L600.6,460.1L615.5,469.6L617.6,473.4L615.4,481.3L605.4,472.4L591,470.3L585.4,484.6L598,491.4L597.1,502.7L590.3,504.6L582.9,523.6L576,525.8L575.6,519.3L578.1,507.6L581.4,502.8L573.9,490.9L568.2,480.6L561.2,478.4L555.9,469.6L545.3,466.3L537.9,458.2L526.1,457.3L513.3,448.2L498.6,434.7L487.9,422.6L483,401.8L475.5,399.3L463.3,392.3L456.3,395L447.3,404.5L440.9,405.9L442.9,396.8L434.8,393.8L431.7,377.4L437.1,371.2L433,363.1L433.9,357.2L440,361.9L447.1,361.2L455.5,354.3L457.9,357.7L464.9,357.1L468.2,348.7L478.9,351.4L485.3,347.8ZM560.1,521.9L572.8,519.2L567.9,536.4L570.9,542.9L568.1,554.2L554.4,546.9L545.6,545.1L521.3,535.2L523.3,524.1L543.1,525.2ZM459.3,465.5L467.4,459.1L476.9,474.2L474.5,502.4L467,501L460.2,508L454,502.2L453.9,476.5L450.5,464.3Z"><title>Italy</title></path>
+                </a>
+                <a class="map-label" href="places.html?destination=france" tabindex="-1" aria-label="Explore France">
+                    <path d="M369.3,337.5L339,362" class="map-leader"/>
+                    <circle cx="369.3" cy="337.5" r="3.8" class="map-dot"/>
+                    <rect x="304" y="350" width="70" height="24" rx="4"/>
+                    <text x="339" y="366.5" text-anchor="middle">France</text>
+                </a>
+                <a class="map-label" href="places.html?destination=germany" tabindex="-1" aria-label="Explore Germany">
+                    <path d="M484,253.1L491,228" class="map-leader"/>
+                    <circle cx="484" cy="253.1" r="3.8" class="map-dot"/>
+                    <rect x="449" y="216" width="84" height="24" rx="4"/>
+                    <text x="491" y="232.5" text-anchor="middle">Germany</text>
+                </a>
+                <a class="map-label" href="places.html?destination=italy" tabindex="-1" aria-label="Explore Italy">
+                    <path d="M518.6,420.6L559,446" class="map-leader"/>
+                    <circle cx="518.6" cy="420.6" r="3.8" class="map-dot"/>
+                    <rect x="532" y="434" width="54" height="24" rx="4"/>
+                    <text x="559" y="450.5" text-anchor="middle">Italy</text>
+                </a>
+                <a class="map-label" href="places.html?destination=belgium" tabindex="-1" aria-label="Explore Belgium">
+                    <path d="M408.9,257.8L350,237" class="map-leader"/>
+                    <circle cx="408.9" cy="257.8" r="3.8" class="map-dot"/>
+                    <rect x="311" y="225" width="78" height="24" rx="4"/>
+                    <text x="350" y="241.5" text-anchor="middle">Belgium</text>
+                </a>
+                <a class="map-label" href="places.html?destination=switzerland" tabindex="-1" aria-label="Explore Switzerland">
+                    <path d="M453.4,340.8L431,377" class="map-leader"/>
+                    <circle cx="453.4" cy="340.8" r="3.8" class="map-dot"/>
+                    <rect x="378.5" y="365" width="105" height="24" rx="4"/>
+                    <text x="431" y="381.5" text-anchor="middle">Switzerland</text>
+                </a>
+                <a class="map-label" href="places.html?destination=austria" tabindex="-1" aria-label="Explore Austria">
+                    <path d="M540.1,321.6L599,311" class="map-leader"/>
+                    <circle cx="540.1" cy="321.6" r="3.8" class="map-dot"/>
+                    <rect x="563" y="299" width="72" height="24" rx="4"/>
+                    <text x="599" y="315.5" text-anchor="middle">Austria</text>
+                </a>
+                <text class="map-water-name" x="132" y="190" text-anchor="middle">ATLANTIC OCEAN</text>
+                <text class="map-water-name" x="515" y="518" text-anchor="middle">MEDITERRANEAN SEA</text>
+            </svg>
+        </div>
+        <div class="europe-map-footer">
+            <nav class="europe-destinations" aria-label="European destination guides">
+                <a href="places.html?destination=france">France <span aria-hidden="true">&#8599;</span></a>
+                <a href="places.html?destination=germany">Germany <span aria-hidden="true">&#8599;</span></a>
+                <a href="places.html?destination=italy">Italy <span aria-hidden="true">&#8599;</span></a>
+                <a href="places.html?destination=belgium">Belgium <span aria-hidden="true">&#8599;</span></a>
+                <a href="places.html?destination=switzerland">Switzerland <span aria-hidden="true">&#8599;</span></a>
+                <a href="places.html?destination=austria">Austria <span aria-hidden="true">&#8599;</span></a>
+            </nav>
+            <a class="map-source" href="https://www.naturalearthdata.com/" rel="noopener noreferrer" target="_blank">Map data: Natural Earth</a>
+        </div>
+    </section>
+
+    <!-- NEWSLETTER SIGN-UP -->
+    <section class="newsletter-section" aria-labelledby="newsletterTitle">
+        <div class="newsletter-copy">
+            <span class="section-kicker">POSTCARDS FROM WANDERLY</span>
+            <h2 id="newsletterTitle">A little inspiration, <em>delivered.</em></h2>
+            <p>Get destination ideas and travel inspiration in your inbox. No noise, just good places to dream about.</p>
+        </div>
+        <form class="newsletter-form" id="newsletterForm" action="#" method="post">
+            <label for="newsletterEmail">Your email address</label>
+            <div class="newsletter-input-wrap">
+                <input type="email" id="newsletterEmail" name="email" placeholder="you@example.com" autocomplete="email" required>
+                <button type="submit" class="newsletter-submit">Sign me up <span aria-hidden="true">↗</span></button>
+            </div>
+            <p class="newsletter-note">School project demo: this form does not send emails.</p>
+            <p class="newsletter-feedback" id="newsletterFeedback" aria-live="polite"></p>
+        </form>
+    </section>
+
+</main>
+
+<!-- FOOTER -->
+<footer class="site-footer">
+    <div class="footer-main">
+
+        <div class="footer-brand">
+            <a href="index.html" class="logo footer-logo">wander<span>ly.</span></a>
+            <p>Discover beautiful places. Collect unforgettable memories.</p>
+        </div>
+
+        <div class="footer-column">
+            <h3>Explore</h3>
+            <a href="index.html">Home</a>
+            <a href="places.html">Destinations</a>
+            <a href="tickets.html">Tickets</a>
+        </div>
+
+        <div class="footer-column">
+            <h3>Information</h3>
+            <a href="contact.html">Contact Us</a>
+            <a href="places.html">Travel Guide</a>
+            <a href="tickets.html">Travel Options</a>
+        </div>
+
+        <div class="footer-column">
+            <h3>Get in touch</h3>
+            <p>Contact us through our form</p>
+            <p>Ferizaj, Kosovo</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 Wanderly. All rights reserved.</p>
+        <p>MADE FOR THE LOVE OF TRAVEL</p>
+    </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

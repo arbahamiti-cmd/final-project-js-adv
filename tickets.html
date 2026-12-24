@@ -1,0 +1,529 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tickets | Wanderly</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header class="site-header">
+    <nav class="navbar">
+        <a href="index.html" class="logo">wander<span>ly.</span></a>
+
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="tickets.html" class="active">Tickets</a></li>
+            <li><a href="places.html">Places</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <section class="page-heading">
+        <h1>Find your <em>ticket.</em></h1>
+        <p>Explore different ways to travel from Kosovo to your favourite destination.</p>
+    </section>
+
+    <section class="tickets-section">
+        <div class="ticket-filters">
+            <div class="ticket-search-field">
+                <label for="ticketSearch">Search destinations or transport</label>
+                <input type="search" id="ticketSearch" placeholder="Try Germany train or Austria flight">
+            </div>
+            <div>
+                <label for="ticketDestination">Destination</label>
+                <select id="ticketDestination">
+                    <option value="">All destinations</option>
+                    <option value="austria">Austria</option><option value="switzerland">Switzerland</option>
+                    <option value="belgium">Belgium</option><option value="germany">Germany</option>
+                    <option value="france">France</option><option value="italy">Italy</option>
+                </select>
+            </div>
+            <div>
+                <label for="ticketTransport">Transport</label>
+                <select id="ticketTransport">
+                    <option value="">All transport</option><option value="plane">Plane</option>
+                    <option value="bus">Bus</option><option value="train">Train / connections</option>
+                </select>
+            </div>
+            <button type="button" id="resetTickets" class="filter-reset">Clear filters</button>
+        </div>
+        <p class="form-note">Sample travel passes for planning only. These are not bookable tickets or confirmed routes. Train journeys may require a bus and several transfers.</p>
+        <p id="ticketCount" class="ticket-count" aria-live="polite">18 travel options</p>
+
+        <div class="ticket-list">
+
+            <article class="ticket-card" data-destination="austria" data-transport="plane">
+                <div class="pass-main">
+                    <div class="pass-header">
+                        <span class="pass-brand">wander<span>ly.</span></span>
+                        <p class="ticket-type">By plane</p>
+                    </div>
+                    <div class="pass-body">
+                        <h2 class="pass-route">
+                            <span class="pass-station"><span class="pass-station-label">FROM</span><strong>XK</strong><span>Kosovo</span></span>
+                            <span class="pass-route-line" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c.8 0 1.5 1 1.5 2.2v5.3l7 5v2l-7-2.3V19l2.3 1.8v1.3L12 21l-3.8 1.1v-1.3l2.3-1.8v-4.8l-7 2.3v-2l7-5V4.2C10.5 3 11.2 2 12 2Z"/></svg></span>
+                            <span class="pass-station"><span class="pass-station-label">TO</span><strong>AT</strong><span>Austria</span></span>
+                        </h2>
+                        <div class="pass-info"><span>Air travel</span><p>Fly from Pristina Airport. A connecting flight may be needed.</p></div>
+                    </div>
+                </div>
+                <div class="pass-stub">
+                    <span class="pass-stub-title">TRAVEL IDEA</span>
+                    <span class="pass-stub-route">XK / AT</span>
+                    <a class="green-button" href="contact.html?destination=austria&amp;transport=plane">Ask us <span aria-hidden="true">&#8599;</span></a>
+                    <a class="ticket-guide-link" href="places.html?destination=austria">Destination guide</a>
+                </div>
+            </article>
+
+            <article class="ticket-card" data-destination="austria" data-transport="bus">
+                <div class="pass-main">
+                    <div class="pass-header">
+                        <span class="pass-brand">wander<span>ly.</span></span>
+                        <p class="ticket-type">By bus</p>
+                    </div>
+                    <div class="pass-body">
+                        <h2 class="pass-route">
+                            <span class="pass-station"><span class="pass-station-label">FROM</span><strong>XK</strong><span>Kosovo</span></span>
+                            <span class="pass-route-line" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M12 3v8M7 18v3m10-3v3M7 14h1m8 0h1"/></svg></span>
+                            <span class="pass-station"><span class="pass-station-label">TO</span><strong>AT</strong><span>Austria</span></span>
+                        </h2>
+                        <div class="pass-info"><span>Road travel</span><p>Travel by road. Some journeys may require a change of bus.</p></div>
+                    </div>
+                </div>
+                <div class="pass-stub">
+                    <span class="pass-stub-title">TRAVEL IDEA</span>
+                    <span class="pass-stub-route">XK / AT</span>
+                    <a class="green-button" href="contact.html?destination=austria&amp;transport=bus">Ask us <span aria-hidden="true">&#8599;</span></a>
+                    <a class="ticket-guide-link" href="places.html?destination=austria">Destination guide</a>
+                </div>
+            </article>
+
+            <article class="ticket-card" data-destination="austria" data-transport="train">
+                <div class="pass-main">
+                    <div class="pass-header">
+                        <span class="pass-brand">wander<span>ly.</span></span>
+                        <p class="ticket-type">By train</p>
+                    </div>
+                    <div class="pass-body">
+                        <h2 class="pass-route">
+                            <span class="pass-station"><span class="pass-station-label">FROM</span><strong>XK</strong><span>Kosovo</span></span>
+                            <span class="pass-route-line" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14M12 3v7M8 14h1m6 0h1M8 17l-3 4m11-4 3 4M7 20h10"/></svg></span>
+                            <span class="pass-station"><span class="pass-station-label">TO</span><strong>AT</strong><span>Austria</span></span>
+                        </h2>
+                        <div class="pass-info"><span>Rail connections</span><p>Begin by bus to a rail connection, then continue by train with transfers.</p></div>
+                    </div>
+                </div>
+                <div class="pass-stub">
+                    <span class="pass-stub-title">TRAVEL IDEA</span>
+                    <span class="pass-stub-route">XK / AT</span>
+                    <a class="green-button" href="contact.html?destination=austria&amp;transport=train">Ask us <span aria-hidden="true">&#8599;</span></a>
+                    <a class="ticket-guide-link" href="places.html?destination=austria">Destination guide</a>
+                </div>
+            </article>
+
+            <article class="ticket-card" data-destination="switzerland" data-transport="plane">
+                <div class="pass-main">
+                    <div class="pass-header">
+                        <span class="pass-brand">wander<span>ly.</span></span>
+                        <p class="ticket-type">By plane</p>
+                    </div>
+                    <div class="pass-body">
+                        <h2 class="pass-route">
+                            <span class="pass-station"><span class="pass-station-label">FROM</span><strong>XK</strong><span>Kosovo</span></span>
+                            <span class="pass-route-line" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c.8 0 1.5 1 1.5 2.2v5.3l7 5v2l-7-2.3V19l2.3 1.8v1.3L12 21l-3.8 1.1v-1.3l2.3-1.8v-4.8l-7 2.3v-2l7-5V4.2C10.5 3 11.2 2 12 2Z"/></svg></span>
+                            <span class="pass-station"><span class="pass-station-label">TO</span><strong>CH</strong><span>Switzerland</span></span>
+                        </h2>
+                        <div class="pass-info"><span>Air travel</span><p>Fly from Pristina Airport. A connecting flight may be needed.</p></div>
+                    </div>
+                </div>
+                <div class="pass-stub">
+                    <span class="pass-stub-title">TRAVEL IDEA</span>
+                    <span class="pass-stub-route">XK / CH</span>
+                    <a class="green-button" href="contact.html?destination=switzerland&amp;transport=plane">Ask us <span aria-hidden="true">&#8599;</span></a>
+                    <a class="ticket-guide-link" href="places.html?destination=switzerland">Destination guide</a>
+                </div>
+            </article>
+
+            <article class="ticket-card" data-destination="switzerland" data-transport="bus">
+                <div class="pass-main">
+                    <div class="pass-header">
+                        <span class="pass-brand">wander<span>ly.</span></span>
+                        <p class="ticket-type">By bus</p>
+                    </div>
+                    <div class="pass-body">
+                        <h2 class="pass-route">
+                            <span class="pass-station"><span class="pass-station-label">FROM</span><strong>XK</strong><span>Kosovo</span></span>
+                            <span class="pass-route-line" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M12 3v8M7 18v3m10-3v3M7 14h1m8 0h1"/></svg></span>
+                            <span class="pass-station"><span class="pass-station-label">TO</span><strong>CH</strong><span>Switzerland</span></span>
+                        </h2>
+                        <div class="pass-info"><span>Road travel</span><p>Travel by road. Some journeys may require a change of bus.</p></div>
+                    </div>
+                </div>
+                <div class="pass-stub">
+                    <span class="pass-stub-title">TRAVEL IDEA</span>
+                    <span class="pass-stub-route">XK / CH</span>
+                    <a class="green-button" href="contact.html?destination=switzerland&amp;transport=bus">Ask us <span aria-hidden="true">&#8599;</span></a>
+                    <a class="ticket-guide-link" href="places.html?destination=switzerland">Destination guide</a>
+                </div>
+            </article>
+
+            <article class="ticket-card" data-destination="switzerland" data-transport="train">
+                <div class="pass-main">
+                    <div class="pass-header">
+                        <span class="pass-brand">wander<span>ly.</span></span>
+                        <p class="ticket-type">By train</p>
+                    </div>
+                    <div class="pass-body">
+                        <h2 class="pass-route">
+                            <span class="pass-station"><span class="pass-station-label">FROM</span><strong>XK</strong><span>Kosovo</span></span>
+                            <span class="pass-route-line" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14M12 3v7M8 14h1m6 0h1M8 17l-3 4m11-4 3 4M7 20h10"/></svg></span>
+                            <span class="pass-station"><span class="pass-station-label">TO</span><strong>CH</strong><span>Switzerland</span></span>
+                        </h2>
+                        <div class="pass-info"><span>Rail connections</span><p>Begin by bus to a rail connection, then continue by train with transfers.</p></div>
+                    </div>
+                </div>
+                <div class="pass-stub">
+                    <span class="pass-stub-title">TRAVEL IDEA</span>
+                    <span class="pass-stub-route">XK / CH</span>
+                    <a class="green-button" href="contact.html?destination=switzerland&amp;transport=train">Ask us <span aria-hidden="true">&#8599;</span></a>
+                    <a class="ticket-guide-link" href="places.html?destination=switzerland">Destination guide</a>
+                </div>
+            </article>
+
+            <article class="ticket-card" data-destination="belgium" data-transport="plane">
+                <div class="pass-main">
+                    <div class="pass-header">
+                        <span class="pass-brand">wander<span>ly.</span></span>
+                        <p class="ticket-type">By plane</p>
+                    </div>
+                    <div class="pass-body">
+                        <h2 class="pass-route">
+                            <span class="pass-station"><span class="pass-station-label">FROM</span><strong>XK</strong><span>Kosovo</span></span>
+                            <span class="pass-route-line" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c.8 0 1.5 1 1.5 2.2v5.3l7 5v2l-7-2.3V19l2.3 1.8v1.3L12 21l-3.8 1.1v-1.3l2.3-1.8v-4.8l-7 2.3v-2l7-5V4.2C10.5 3 11.2 2 12 2Z"/></svg></span>
+                            <span class="pass-station"><span class="pass-station-label">TO</span><strong>BE</strong><span>Belgium</span></span>
+                        </h2>
+                        <div class="pass-info"><span>Air travel</span><p>Fly from Pristina Airport. A connecting flight may be needed.</p></div>
+                    </div>
+                </div>
+                <div class="pass-stub">
+                    <span class="pass-stub-title">TRAVEL IDEA</span>
+                    <span class="pass-stub-route">XK / BE</span>
+                    <a class="green-button" href="contact.html?destination=belgium&amp;transport=plane">Ask us <span aria-hidden="true">&#8599;</span></a>
+                    <a class="ticket-guide-link" href="places.html?destination=belgium">Destination guide</a>
+                </div>
+            </article>
+
+            <article class="ticket-card" data-destination="belgium" data-transport="bus">
+                <div class="pass-main">
+                    <div class="pass-header">
+                        <span class="pass-brand">wander<span>ly.</span></span>
+                        <p class="ticket-type">By bus</p>
+                    </div>
+                    <div class="pass-body">
+                        <h2 class="pass-route">
+                            <span class="pass-station"><span class="pass-station-label">FROM</span><strong>XK</strong><span>Kosovo</span></span>
+                            <span class="pass-route-line" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M12 3v8M7 18v3m10-3v3M7 14h1m8 0h1"/></svg></span>
+                            <span class="pass-station"><span class="pass-station-label">TO</span><strong>BE</strong><span>Belgium</span></span>
+                        </h2>
+                        <div class="pass-info"><span>Road travel</span><p>Travel by road. Some journeys may require a change of bus.</p></div>
+                    </div>
+                </div>
+                <div class="pass-stub">
+                    <span class="pass-stub-title">TRAVEL IDEA</span>
+                    <span class="pass-stub-route">XK / BE</span>
+                    <a class="green-button" href="contact.html?destination=belgium&amp;transport=bus">Ask us <span aria-hidden="true">&#8599;</span></a>
+                    <a class="ticket-guide-link" href="places.html?destination=belgium">Destination guide</a>
+                </div>
+            </article>
+
+            <article class="ticket-card" data-destination="belgium" data-transport="train">
+                <div class="pass-main">
+                    <div class="pass-header">
+                        <span class="pass-brand">wander<span>ly.</span></span>
+                        <p class="ticket-type">By train</p>
+                    </div>
+                    <div class="pass-body">
+                        <h2 class="pass-route">
+                            <span class="pass-station"><span class="pass-station-label">FROM</span><strong>XK</strong><span>Kosovo</span></span>
+                            <span class="pass-route-line" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14M12 3v7M8 14h1m6 0h1M8 17l-3 4m11-4 3 4M7 20h10"/></svg></span>
+                            <span class="pass-station"><span class="pass-station-label">TO</span><strong>BE</strong><span>Belgium</span></span>
+                        </h2>
+                        <div class="pass-info"><span>Rail connections</span><p>Begin by bus to a rail connection, then continue by train with transfers.</p></div>
+                    </div>
+                </div>
+                <div class="pass-stub">
+                    <span class="pass-stub-title">TRAVEL IDEA</span>
+                    <span class="pass-stub-route">XK / BE</span>
+                    <a class="green-button" href="contact.html?destination=belgium&amp;transport=train">Ask us <span aria-hidden="true">&#8599;</span></a>
+                    <a class="ticket-guide-link" href="places.html?destination=belgium">Destination guide</a>
+                </div>
+            </article>
+
+            <article class="ticket-card" data-destination="germany" data-transport="plane">
+                <div class="pass-main">
+                    <div class="pass-header">
+                        <span class="pass-brand">wander<span>ly.</span></span>
+                        <p class="ticket-type">By plane</p>
+                    </div>
+                    <div class="pass-body">
+                        <h2 class="pass-route">
+                            <span class="pass-station"><span class="pass-station-label">FROM</span><strong>XK</strong><span>Kosovo</span></span>
+                            <span class="pass-route-line" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c.8 0 1.5 1 1.5 2.2v5.3l7 5v2l-7-2.3V19l2.3 1.8v1.3L12 21l-3.8 1.1v-1.3l2.3-1.8v-4.8l-7 2.3v-2l7-5V4.2C10.5 3 11.2 2 12 2Z"/></svg></span>
+                            <span class="pass-station"><span class="pass-station-label">TO</span><strong>DE</strong><span>Germany</span></span>
+                        </h2>
+                        <div class="pass-info"><span>Air travel</span><p>Fly from Pristina Airport. A connecting flight may be needed.</p></div>
+                    </div>
+                </div>
+                <div class="pass-stub">
+                    <span class="pass-stub-title">TRAVEL IDEA</span>
+                    <span class="pass-stub-route">XK / DE</span>
+                    <a class="green-button" href="contact.html?destination=germany&amp;transport=plane">Ask us <span aria-hidden="true">&#8599;</span></a>
+                    <a class="ticket-guide-link" href="places.html?destination=germany">Destination guide</a>
+                </div>
+            </article>
+
+            <article class="ticket-card" data-destination="germany" data-transport="bus">
+                <div class="pass-main">
+                    <div class="pass-header">
+                        <span class="pass-brand">wander<span>ly.</span></span>
+                        <p class="ticket-type">By bus</p>
+                    </div>
+                    <div class="pass-body">
+                        <h2 class="pass-route">
+                            <span class="pass-station"><span class="pass-station-label">FROM</span><strong>XK</strong><span>Kosovo</span></span>
+                            <span class="pass-route-line" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M12 3v8M7 18v3m10-3v3M7 14h1m8 0h1"/></svg></span>
+                            <span class="pass-station"><span class="pass-station-label">TO</span><strong>DE</strong><span>Germany</span></span>
+                        </h2>
+                        <div class="pass-info"><span>Road travel</span><p>Travel by road. Some journeys may require a change of bus.</p></div>
+                    </div>
+                </div>
+                <div class="pass-stub">
+                    <span class="pass-stub-title">TRAVEL IDEA</span>
+                    <span class="pass-stub-route">XK / DE</span>
+                    <a class="green-button" href="contact.html?destination=germany&amp;transport=bus">Ask us <span aria-hidden="true">&#8599;</span></a>
+                    <a class="ticket-guide-link" href="places.html?destination=germany">Destination guide</a>
+                </div>
+            </article>
+
+            <article class="ticket-card" data-destination="germany" data-transport="train">
+                <div class="pass-main">
+                    <div class="pass-header">
+                        <span class="pass-brand">wander<span>ly.</span></span>
+                        <p class="ticket-type">By train</p>
+                    </div>
+                    <div class="pass-body">
+                        <h2 class="pass-route">
+                            <span class="pass-station"><span class="pass-station-label">FROM</span><strong>XK</strong><span>Kosovo</span></span>
+                            <span class="pass-route-line" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14M12 3v7M8 14h1m6 0h1M8 17l-3 4m11-4 3 4M7 20h10"/></svg></span>
+                            <span class="pass-station"><span class="pass-station-label">TO</span><strong>DE</strong><span>Germany</span></span>
+                        </h2>
+                        <div class="pass-info"><span>Rail connections</span><p>Begin by bus to a rail connection, then continue by train with transfers.</p></div>
+                    </div>
+                </div>
+                <div class="pass-stub">
+                    <span class="pass-stub-title">TRAVEL IDEA</span>
+                    <span class="pass-stub-route">XK / DE</span>
+                    <a class="green-button" href="contact.html?destination=germany&amp;transport=train">Ask us <span aria-hidden="true">&#8599;</span></a>
+                    <a class="ticket-guide-link" href="places.html?destination=germany">Destination guide</a>
+                </div>
+            </article>
+
+            <article class="ticket-card" data-destination="france" data-transport="plane">
+                <div class="pass-main">
+                    <div class="pass-header">
+                        <span class="pass-brand">wander<span>ly.</span></span>
+                        <p class="ticket-type">By plane</p>
+                    </div>
+                    <div class="pass-body">
+                        <h2 class="pass-route">
+                            <span class="pass-station"><span class="pass-station-label">FROM</span><strong>XK</strong><span>Kosovo</span></span>
+                            <span class="pass-route-line" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c.8 0 1.5 1 1.5 2.2v5.3l7 5v2l-7-2.3V19l2.3 1.8v1.3L12 21l-3.8 1.1v-1.3l2.3-1.8v-4.8l-7 2.3v-2l7-5V4.2C10.5 3 11.2 2 12 2Z"/></svg></span>
+                            <span class="pass-station"><span class="pass-station-label">TO</span><strong>FR</strong><span>France</span></span>
+                        </h2>
+                        <div class="pass-info"><span>Air travel</span><p>Fly from Pristina Airport. A connecting flight may be needed.</p></div>
+                    </div>
+                </div>
+                <div class="pass-stub">
+                    <span class="pass-stub-title">TRAVEL IDEA</span>
+                    <span class="pass-stub-route">XK / FR</span>
+                    <a class="green-button" href="contact.html?destination=france&amp;transport=plane">Ask us <span aria-hidden="true">&#8599;</span></a>
+                    <a class="ticket-guide-link" href="places.html?destination=france">Destination guide</a>
+                </div>
+            </article>
+
+            <article class="ticket-card" data-destination="france" data-transport="bus">
+                <div class="pass-main">
+                    <div class="pass-header">
+                        <span class="pass-brand">wander<span>ly.</span></span>
+                        <p class="ticket-type">By bus</p>
+                    </div>
+                    <div class="pass-body">
+                        <h2 class="pass-route">
+                            <span class="pass-station"><span class="pass-station-label">FROM</span><strong>XK</strong><span>Kosovo</span></span>
+                            <span class="pass-route-line" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M12 3v8M7 18v3m10-3v3M7 14h1m8 0h1"/></svg></span>
+                            <span class="pass-station"><span class="pass-station-label">TO</span><strong>FR</strong><span>France</span></span>
+                        </h2>
+                        <div class="pass-info"><span>Road travel</span><p>Travel by road. Some journeys may require a change of bus.</p></div>
+                    </div>
+                </div>
+                <div class="pass-stub">
+                    <span class="pass-stub-title">TRAVEL IDEA</span>
+                    <span class="pass-stub-route">XK / FR</span>
+                    <a class="green-button" href="contact.html?destination=france&amp;transport=bus">Ask us <span aria-hidden="true">&#8599;</span></a>
+                    <a class="ticket-guide-link" href="places.html?destination=france">Destination guide</a>
+                </div>
+            </article>
+
+            <article class="ticket-card" data-destination="france" data-transport="train">
+                <div class="pass-main">
+                    <div class="pass-header">
+                        <span class="pass-brand">wander<span>ly.</span></span>
+                        <p class="ticket-type">By train</p>
+                    </div>
+                    <div class="pass-body">
+                        <h2 class="pass-route">
+                            <span class="pass-station"><span class="pass-station-label">FROM</span><strong>XK</strong><span>Kosovo</span></span>
+                            <span class="pass-route-line" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14M12 3v7M8 14h1m6 0h1M8 17l-3 4m11-4 3 4M7 20h10"/></svg></span>
+                            <span class="pass-station"><span class="pass-station-label">TO</span><strong>FR</strong><span>France</span></span>
+                        </h2>
+                        <div class="pass-info"><span>Rail connections</span><p>Begin by bus to a rail connection, then continue by train with transfers.</p></div>
+                    </div>
+                </div>
+                <div class="pass-stub">
+                    <span class="pass-stub-title">TRAVEL IDEA</span>
+                    <span class="pass-stub-route">XK / FR</span>
+                    <a class="green-button" href="contact.html?destination=france&amp;transport=train">Ask us <span aria-hidden="true">&#8599;</span></a>
+                    <a class="ticket-guide-link" href="places.html?destination=france">Destination guide</a>
+                </div>
+            </article>
+
+            <article class="ticket-card" data-destination="italy" data-transport="plane">
+                <div class="pass-main">
+                    <div class="pass-header">
+                        <span class="pass-brand">wander<span>ly.</span></span>
+                        <p class="ticket-type">By plane</p>
+                    </div>
+                    <div class="pass-body">
+                        <h2 class="pass-route">
+                            <span class="pass-station"><span class="pass-station-label">FROM</span><strong>XK</strong><span>Kosovo</span></span>
+                            <span class="pass-route-line" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2c.8 0 1.5 1 1.5 2.2v5.3l7 5v2l-7-2.3V19l2.3 1.8v1.3L12 21l-3.8 1.1v-1.3l2.3-1.8v-4.8l-7 2.3v-2l7-5V4.2C10.5 3 11.2 2 12 2Z"/></svg></span>
+                            <span class="pass-station"><span class="pass-station-label">TO</span><strong>IT</strong><span>Italy</span></span>
+                        </h2>
+                        <div class="pass-info"><span>Air travel</span><p>Fly from Pristina Airport. A connecting flight may be needed.</p></div>
+                    </div>
+                </div>
+                <div class="pass-stub">
+                    <span class="pass-stub-title">TRAVEL IDEA</span>
+                    <span class="pass-stub-route">XK / IT</span>
+                    <a class="green-button" href="contact.html?destination=italy&amp;transport=plane">Ask us <span aria-hidden="true">&#8599;</span></a>
+                    <a class="ticket-guide-link" href="places.html?destination=italy">Destination guide</a>
+                </div>
+            </article>
+
+            <article class="ticket-card" data-destination="italy" data-transport="bus">
+                <div class="pass-main">
+                    <div class="pass-header">
+                        <span class="pass-brand">wander<span>ly.</span></span>
+                        <p class="ticket-type">By bus</p>
+                    </div>
+                    <div class="pass-body">
+                        <h2 class="pass-route">
+                            <span class="pass-station"><span class="pass-station-label">FROM</span><strong>XK</strong><span>Kosovo</span></span>
+                            <span class="pass-route-line" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="15" rx="3"/><path d="M4 11h16M12 3v8M7 18v3m10-3v3M7 14h1m8 0h1"/></svg></span>
+                            <span class="pass-station"><span class="pass-station-label">TO</span><strong>IT</strong><span>Italy</span></span>
+                        </h2>
+                        <div class="pass-info"><span>Road travel</span><p>Travel by road. Some journeys may require a change of bus.</p></div>
+                    </div>
+                </div>
+                <div class="pass-stub">
+                    <span class="pass-stub-title">TRAVEL IDEA</span>
+                    <span class="pass-stub-route">XK / IT</span>
+                    <a class="green-button" href="contact.html?destination=italy&amp;transport=bus">Ask us <span aria-hidden="true">&#8599;</span></a>
+                    <a class="ticket-guide-link" href="places.html?destination=italy">Destination guide</a>
+                </div>
+            </article>
+
+            <article class="ticket-card" data-destination="italy" data-transport="train">
+                <div class="pass-main">
+                    <div class="pass-header">
+                        <span class="pass-brand">wander<span>ly.</span></span>
+                        <p class="ticket-type">By train</p>
+                    </div>
+                    <div class="pass-body">
+                        <h2 class="pass-route">
+                            <span class="pass-station"><span class="pass-station-label">FROM</span><strong>XK</strong><span>Kosovo</span></span>
+                            <span class="pass-route-line" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 10h14M12 3v7M8 14h1m6 0h1M8 17l-3 4m11-4 3 4M7 20h10"/></svg></span>
+                            <span class="pass-station"><span class="pass-station-label">TO</span><strong>IT</strong><span>Italy</span></span>
+                        </h2>
+                        <div class="pass-info"><span>Rail connections</span><p>Begin by bus to a rail connection, then continue by train with transfers.</p></div>
+                    </div>
+                </div>
+                <div class="pass-stub">
+                    <span class="pass-stub-title">TRAVEL IDEA</span>
+                    <span class="pass-stub-route">XK / IT</span>
+                    <a class="green-button" href="contact.html?destination=italy&amp;transport=train">Ask us <span aria-hidden="true">&#8599;</span></a>
+                    <a class="ticket-guide-link" href="places.html?destination=italy">Destination guide</a>
+                </div>
+            </article>
+
+        </div>
+        <p class="no-results" id="noTickets" hidden>No travel options found. Try another search.</p>
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="footer-main">
+
+        <div class="footer-brand">
+            <a href="index.html" class="logo footer-logo">wander<span>ly.</span></a>
+            <p>Discover beautiful places. Collect unforgettable memories.</p>
+        </div>
+
+        <div class="footer-column">
+            <h3>Explore</h3>
+            <a href="index.html">Home</a>
+            <a href="places.html">Destinations</a>
+            <a href="tickets.html">Tickets</a>
+        </div>
+
+        <div class="footer-column">
+            <h3>Information</h3>
+            <a href="contact.html">Contact Us</a>
+            <a href="places.html">Travel Guide</a>
+            <a href="tickets.html">Travel Options</a>
+        </div>
+
+        <div class="footer-column">
+            <h3>Get in touch</h3>
+            <p>Contact us through our form</p>
+            <p>Ferizaj, Kosovo</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 Wanderly. All rights reserved.</p>
+        <p>MADE FOR THE LOVE OF TRAVEL</p>
+    </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>

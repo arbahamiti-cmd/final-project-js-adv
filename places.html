@@ -1,0 +1,217 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Places | Wanderly</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+<header class="site-header">
+    <nav class="navbar">
+        <a href="index.html" class="logo">wander<span>ly.</span></a>
+
+        <button class="menu-toggle" id="menuToggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false">
+            <span></span><span></span><span></span>
+        </button>
+
+        <ul class="nav-links" id="navLinks">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="contact.html">Contact Us</a></li>
+            <li><a href="tickets.html">Tickets</a></li>
+            <li><a href="places.html" class="active">Places</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+    <section class="page-heading">
+        <h1>Places to <em>discover.</em></h1>
+        <p>Meet six beautiful European countries and find inspiration for your next adventure.</p>
+    </section>
+
+    <section class="places-section" id="placesList">
+        <article class="place-card" id="austria">
+            <img src="https://images.unsplash.com/photo-1516550893923-42d28e5677af?auto=format&fit=crop&w=1000&q=85" alt="Mountain scenery" loading="lazy">
+            <div class="place-content">
+                <h2>Austria</h2>
+                <p class="place-tagline">Imperial cities & alpine escapes</p>
+                <p>Explore Vienna’s coffeehouses, palaces and museums, then head west to Salzburg for music and history. The Salzkammergut region is ideal for lake walks, and the Tyrol offers alpine villages, hiking and winter sports.</p>
+                <ul class="place-facts">
+                    <li><strong>Capital:</strong> Vienna</li>
+                    <li><strong>Language:</strong> German</li>
+                    <li><strong>Currency:</strong> Euro</li>
+                    <li><strong>Famous places:</strong> Schönbrunn Palace, Salzburg and Hallstatt</li>
+                </ul>
+                <div class="place-guide">
+                    <div><h3>Where to go</h3><p>Vienna for architecture and culture; Salzburg for its old town; Hallstatt for lakeside scenery.</p></div>
+                    <div><h3>When to visit</h3><p>May–September for lake walks and city trips; December–March for winter sports.</p></div>
+                    <div><h3>What to taste</h3><p>Try Wiener schnitzel, apple strudel and a traditional Viennese coffee.</p></div>
+                    <div><h3>Getting around</h3><p>Use trains between major cities and local buses for smaller alpine towns.</p></div>
+                </div>
+                <div class="place-actions"><span>Suggested stay: <strong>4–7 days</strong></span><a href="tickets.html?destination=austria" class="green-button">Explore travel options &#8594;</a></div>
+            </div>
+        </article>
+
+        <article class="place-card" id="switzerland">
+            <img src="https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=1000&q=85" alt="Alpine landscape" loading="lazy">
+            <div class="place-content">
+                <h2>Switzerland</h2>
+                <p class="place-tagline">Mountain railways & lakeside towns</p>
+                <p>Experience the scenery from a panoramic railway, spend a day by Lake Lucerne, or discover the old streets of Bern. The Jungfrau region and Zermatt reward slow travel, with mountain views and walking trails.</p>
+                <ul class="place-facts">
+                    <li><strong>Capital:</strong> Bern</li>
+                    <li><strong>Language:</strong> German, French, Italian and Romansh</li>
+                    <li><strong>Currency:</strong> Swiss franc</li>
+                    <li><strong>Famous places:</strong> Matterhorn, Lake Geneva and Lucerne</li>
+                </ul>
+                <div class="place-guide">
+                    <div><h3>Where to go</h3><p>Lucerne and its lake; Bern’s historic old town; Zermatt and the Matterhorn.</p></div>
+                    <div><h3>When to visit</h3><p>June–September for hiking; January–March for skiing and snowy scenery.</p></div>
+                    <div><h3>What to taste</h3><p>Try fondue, raclette and Swiss chocolate.</p></div>
+                    <div><h3>Getting around</h3><p>Explore by rail and boat; compare regional day passes before travelling.</p></div>
+                </div>
+                <div class="place-actions"><span>Suggested stay: <strong>5–8 days</strong></span><a href="tickets.html?destination=switzerland" class="green-button">Explore travel options &#8594;</a></div>
+            </div>
+        </article>
+
+        <article class="place-card" id="belgium">
+            <img src="https://images.unsplash.com/photo-1491557345352-5929e343eb89?auto=format&fit=crop&w=1000&q=85" alt="European architecture" loading="lazy">
+            <div class="place-content">
+                <h2>Belgium</h2>
+                <p class="place-tagline">Medieval streets & Belgian flavours</p>
+                <p>Belgium brings several distinct city experiences into a compact trip. Discover Brussels’ ornate squares, wander beside canals in Bruges and explore Ghent’s medieval waterfront, street art and lively food scene.</p>
+                <ul class="place-facts">
+                    <li><strong>Capital:</strong> Brussels</li>
+                    <li><strong>Language:</strong> Dutch, French and German</li>
+                    <li><strong>Currency:</strong> Euro</li>
+                    <li><strong>Famous places:</strong> Grand Place, Bruges and the Atomium</li>
+                </ul>
+                <div class="place-guide">
+                    <div><h3>Where to go</h3><p>Grand Place in Brussels; Bruges’ canals; Ghent’s Gravensteen Castle.</p></div>
+                    <div><h3>When to visit</h3><p>April–June or September–October for city walks and comfortable weather.</p></div>
+                    <div><h3>What to taste</h3><p>Enjoy Belgian waffles, fries, chocolate and local specialties.</p></div>
+                    <div><h3>Getting around</h3><p>Intercity trains are convenient for day trips between Brussels, Bruges and Ghent.</p></div>
+                </div>
+                <div class="place-actions"><span>Suggested stay: <strong>3–5 days</strong></span><a href="tickets.html?destination=belgium" class="green-button">Explore travel options &#8594;</a></div>
+            </div>
+        </article>
+
+        <article class="place-card" id="germany">
+            <img src="https://images.unsplash.com/photo-1467269204594-9661b134dd2b?auto=format&fit=crop&w=1000&q=85" alt="Historic city architecture" loading="lazy">
+            <div class="place-content">
+                <h2>Germany</h2>
+                <p class="place-tagline">Fairytale castles & lively cities</p>
+                <p>Berlin offers museums, modern history and creative neighbourhoods, while Munich mixes traditional architecture with green spaces. Venture toward Bavaria’s castles, the Rhine Valley or the Black Forest to discover a quieter side of Germany.</p>
+                <ul class="place-facts">
+                    <li><strong>Capital:</strong> Berlin</li>
+                    <li><strong>Language:</strong> German</li>
+                    <li><strong>Currency:</strong> Euro</li>
+                    <li><strong>Famous places:</strong> Brandenburg Gate, Neuschwanstein Castle and Munich</li>
+                </ul>
+                <div class="place-guide">
+                    <div><h3>Where to go</h3><p>Berlin’s Brandenburg Gate; Munich’s Marienplatz; Neuschwanstein Castle.</p></div>
+                    <div><h3>When to visit</h3><p>May–September for outdoor exploring; December for Christmas markets.</p></div>
+                    <div><h3>What to taste</h3><p>Try pretzels, regional sausages, potato dishes and Black Forest cake.</p></div>
+                    <div><h3>Getting around</h3><p>Use intercity rail for longer journeys and public transport inside cities.</p></div>
+                </div>
+                <div class="place-actions"><span>Suggested stay: <strong>5–8 days</strong></span><a href="tickets.html?destination=germany" class="green-button">Explore travel options &#8594;</a></div>
+            </div>
+        </article>
+
+        <article class="place-card" id="france">
+            <img src="https://images.unsplash.com/photo-1502602898657-3e91760cbb34?auto=format&fit=crop&w=1000&q=85" alt="Paris skyline" loading="lazy">
+            <div class="place-content">
+                <h2>France</h2>
+                <p class="place-tagline">Art, cafés & countryside</p>
+                <p>Begin in Paris with museums, neighbourhood cafés and walks along the Seine. Travel beyond the capital to explore the vineyards of Alsace, historic towns in Provence or the Mediterranean coastline around Nice.</p>
+                <ul class="place-facts">
+                    <li><strong>Capital:</strong> Paris</li>
+                    <li><strong>Language:</strong> French</li>
+                    <li><strong>Currency:</strong> Euro</li>
+                    <li><strong>Famous places:</strong> Eiffel Tower, Louvre Museum and the French Riviera</li>
+                </ul>
+                <div class="place-guide">
+                    <div><h3>Where to go</h3><p>The Louvre and Eiffel Tower; Strasbourg’s old town; the French Riviera.</p></div>
+                    <div><h3>When to visit</h3><p>April–June and September–October for city walks and fewer summer crowds.</p></div>
+                    <div><h3>What to taste</h3><p>Try fresh croissants, regional cheeses, crêpes and local pastries.</p></div>
+                    <div><h3>Getting around</h3><p>High-speed trains connect many major cities; book popular long-distance trains ahead.</p></div>
+                </div>
+                <div class="place-actions"><span>Suggested stay: <strong>5–8 days</strong></span><a href="tickets.html?destination=france" class="green-button">Explore travel options &#8594;</a></div>
+            </div>
+        </article>
+
+        <article class="place-card" id="italy">
+            <img src="https://images.unsplash.com/photo-1516483638261-f4dbaf036963?auto=format&fit=crop&w=1000&q=85" alt="Italian coastal village" loading="lazy">
+            <div class="place-content">
+                <h2>Italy</h2>
+                <p class="place-tagline">Ancient wonders & coastal days</p>
+                <p>Discover ancient Roman landmarks, Renaissance art in Florence and Venice’s picturesque canals. For a slower pace, follow the Ligurian coast, visit Tuscan hill towns or explore the seaside villages of southern Italy.</p>
+                <ul class="place-facts">
+                    <li><strong>Capital:</strong> Rome</li>
+                    <li><strong>Language:</strong> Italian</li>
+                    <li><strong>Currency:</strong> Euro</li>
+                    <li><strong>Famous places:</strong> Colosseum, Venice and the Amalfi Coast</li>
+                </ul>
+                <div class="place-guide">
+                    <div><h3>Where to go</h3><p>Rome’s Colosseum; Florence’s historic centre; Venice and the Cinque Terre.</p></div>
+                    <div><h3>When to visit</h3><p>April–June or September–October for sightseeing and coastal trips.</p></div>
+                    <div><h3>What to taste</h3><p>Try regional pasta, pizza, gelato and traditional espresso.</p></div>
+                    <div><h3>Getting around</h3><p>Travel between major cities by train and use local trains or ferries for coastal areas.</p></div>
+                </div>
+                <div class="place-actions"><span>Suggested stay: <strong>7–10 days</strong></span><a href="tickets.html?destination=italy" class="green-button">Explore travel options &#8594;</a></div>
+            </div>
+        </article>
+
+    </section>
+</main>
+
+<footer class="site-footer">
+    <div class="footer-main">
+
+        <div class="footer-brand">
+            <a href="index.html" class="logo footer-logo">wander<span>ly.</span></a>
+            <p>Discover beautiful places. Collect unforgettable memories.</p>
+        </div>
+
+        <div class="footer-column">
+            <h3>Explore</h3>
+            <a href="index.html">Home</a>
+            <a href="places.html">Destinations</a>
+            <a href="tickets.html">Tickets</a>
+        </div>
+
+        <div class="footer-column">
+            <h3>Information</h3>
+            <a href="contact.html">Contact Us</a>
+            <a href="places.html">Travel Guide</a>
+            <a href="tickets.html">Travel Options</a>
+        </div>
+
+        <div class="footer-column">
+            <h3>Get in touch</h3>
+            <p>Contact us through our form</p>
+            <p>Ferizaj, Kosovo</p>
+        </div>
+
+    </div>
+
+    <div class="footer-bottom">
+        <p>© 2026 Wanderly. All rights reserved.</p>
+        <p>MADE FOR THE LOVE OF TRAVEL</p>
+    </div>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
